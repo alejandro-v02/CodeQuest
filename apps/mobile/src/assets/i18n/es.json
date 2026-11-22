@@ -193,6 +193,7 @@
   "feed.loadMore": "Cargar más",
   "feed.publish": "Publicar",
   "feed.errors.loadFailed": "No se pudo cargar el muro.",
+  "feed.errors.searchFailed": "No se pudo buscar. Inténtalo de nuevo.",
 
   "postCard.moreOptions": "Más opciones",
   "postCard.unlocked": "Desbloqueó:",

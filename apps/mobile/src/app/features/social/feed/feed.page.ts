@@ -58,6 +58,7 @@ export class FeedPage implements ViewWillEnter {
   readonly searchQuery = signal('');
   readonly searchResults = signal<UserResult[]>([]);
   readonly isSearching = signal(false);
+  readonly searchError = signal<string | null>(null);
 
   readonly isNotificationsOpen = signal(false);
   readonly unreadCount = signal(0);
@@ -157,11 +158,13 @@ export class FeedPage implements ViewWillEnter {
       this.isSearching.set(false);
       this.searchQuery.set('');
       this.searchResults.set([]);
+      this.searchError.set(null);
     }
   }
 
   onSearchInput(value: string): void {
     this.searchQuery.set(value);
+    this.searchError.set(null);
     if (this.searchDebounceHandle !== null) {
       clearTimeout(this.searchDebounceHandle);
       this.searchDebounceHandle = null;
@@ -192,6 +195,7 @@ export class FeedPage implements ViewWillEnter {
     } catch {
       if (requestId === this.searchRequestId) {
         this.searchResults.set([]);
+        this.searchError.set(this.i18n.t('feed.errors.searchFailed'));
       }
     } finally {
       if (requestId === this.searchRequestId) {

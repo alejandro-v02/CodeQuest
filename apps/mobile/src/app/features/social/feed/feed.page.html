@@ -45,6 +45,8 @@
         </div>
       } @else if (searchQuery().trim().length === 0) {
         <p class="search-hint">{{ 'feed.searchHint' | translate }}</p>
+      } @else if (searchError(); as message) {
+        <p class="error-message">{{ message }}</p>
       } @else if (searchResults().length === 0) {
         <p class="search-hint">{{ 'feed.searchNoMatch' | translate }} "{{ searchQuery() }}".</p>
       } @else {

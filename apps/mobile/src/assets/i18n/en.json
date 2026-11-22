@@ -193,6 +193,7 @@
   "feed.loadMore": "Load more",
   "feed.publish": "Post",
   "feed.errors.loadFailed": "Couldn't load the wall.",
+  "feed.errors.searchFailed": "Couldn't search. Please try again.",
 
   "postCard.moreOptions": "More options",
   "postCard.unlocked": "Unlocked:",
