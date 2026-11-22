@@ -142,3 +142,45 @@ describe('SocialService.searchUsers', () => {
     );
   });
 });
+
+describe('SocialService.getHeatmap', () => {
+  it('starts at UTC midnight for the first day in the displayed window', async () => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-11-22T02:48:00Z'));
+    const queryBuilder = {
+      select: jest.fn(),
+      addSelect: jest.fn(),
+      where: jest.fn(),
+      andWhere: jest.fn(),
+      groupBy: jest.fn(),
+      getRawMany: jest.fn().mockResolvedValue([]),
+    };
+    for (const method of [
+      'select',
+      'addSelect',
+      'where',
+      'andWhere',
+      'groupBy',
+    ] as const) {
+      queryBuilder[method].mockReturnValue(queryBuilder);
+    }
+
+    const service = new SocialService(
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      { createQueryBuilder: jest.fn(() => queryBuilder) } as never,
+      {} as never,
+    );
+
+    try {
+      await service.getHeatmap('user-1', 'user-1');
+      const since = queryBuilder.andWhere.mock.calls[0][1].since as Date;
+      expect(since.toISOString()).toBe('2025-11-23T00:00:00.000Z');
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+});

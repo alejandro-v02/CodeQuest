@@ -203,7 +203,8 @@ export class SocialService {
     await this.assertUnlockedOrThrow(viewerId, targetUserId);
 
     const since = new Date();
-    since.setUTCDate(since.getUTCDate() - HEATMAP_DAYS);
+    since.setUTCHours(0, 0, 0, 0);
+    since.setUTCDate(since.getUTCDate() - (HEATMAP_DAYS - 1));
 
     const rows = await this.attemptRepo
       .createQueryBuilder('attempt')
