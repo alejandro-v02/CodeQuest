@@ -371,6 +371,9 @@ export class SocialService {
       where: { postId, userId },
     });
     if (existing) {
+      if (existing.icon === icon) {
+        return;
+      }
       existing.icon = icon;
       await this.reactionRepo.save(existing);
       await this.createNotification(post.authorId, userId, 'reaction', postId);

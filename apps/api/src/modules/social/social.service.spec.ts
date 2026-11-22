@@ -54,3 +54,31 @@ describe('SocialService.getComments', () => {
     expect(comments.map((comment) => comment.id)).toEqual(['older', 'newest']);
   });
 });
+
+describe('SocialService.setReaction', () => {
+  it('does not send another notification when the same reaction is selected', async () => {
+    const save = jest.fn();
+    const notificationSave = jest.fn();
+    const service = new SocialService(
+      { findOne: jest.fn().mockResolvedValue({ id: 'post-1' }) } as never,
+      {} as never,
+      {
+        findOne: jest.fn().mockResolvedValue({ icon: 'flame' }),
+        save,
+      } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {
+        create: jest.fn((row) => row),
+        save: notificationSave,
+      } as never,
+    );
+
+    await service.setReaction('user-1', 'post-1', 'flame');
+
+    expect(save).not.toHaveBeenCalled();
+    expect(notificationSave).not.toHaveBeenCalled();
+  });
+});
