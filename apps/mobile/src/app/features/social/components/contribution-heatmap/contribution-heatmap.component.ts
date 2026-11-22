@@ -9,6 +9,20 @@ interface HeatmapCell {
 }
 
 const DAYS_BACK = 364;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function heatmapDateKeys(today: Date): string[] {
+  const utcToday = Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate(),
+  );
+  return Array.from({ length: DAYS_BACK + 1 }, (_, index) =>
+    new Date(utcToday - (DAYS_BACK - index) * DAY_MS)
+      .toISOString()
+      .slice(0, 10),
+  );
+}
 
 @Component({
   selector: 'app-contribution-heatmap',
@@ -24,11 +38,7 @@ export class ContributionHeatmapComponent {
     const maxCount = Math.max(1, ...this.heatmapDays().map((d) => d.count));
 
     const cells: HeatmapCell[] = [];
-    const today = new Date();
-    for (let i = DAYS_BACK; i >= 0; i--) {
-      const date = new Date(today);
-      date.setDate(date.getDate() - i);
-      const key = date.toISOString().slice(0, 10);
+    for (const key of heatmapDateKeys(new Date())) {
       const count = byDate.get(key) ?? 0;
       cells.push({ date: key, count, level: this.levelFor(count, maxCount) });
     }
