@@ -406,7 +406,7 @@ export class SocialService {
   async getComments(postId: string): Promise<CommentDto[]> {
     const comments = await this.commentRepo.find({
       where: { postId },
-      order: { createdAt: 'ASC' },
+      order: { createdAt: 'DESC' },
       take: COMMENT_LIMIT,
     });
     if (comments.length === 0) {
@@ -415,7 +415,7 @@ export class SocialService {
     const authorIds = [...new Set(comments.map((c) => c.authorId))];
     const authors = await this.userRepo.findBy({ id: In(authorIds) });
     const authorMap = new Map(authors.map((a) => [a.id, a]));
-    return comments.map((comment) =>
+    return comments.reverse().map((comment) =>
       this.toCommentDto(comment, authorMap.get(comment.authorId)),
     );
   }
