@@ -44,10 +44,12 @@ export class FeedPage implements ViewWillEnter {
   private readonly socialService = inject(SocialService);
   private readonly i18n = inject(I18nService);
   private searchDebounceHandle: ReturnType<typeof setTimeout> | null = null;
+  private searchRequestId = 0;
 
   readonly posts = signal<PostDto[]>([]);
   readonly isLoading = signal(true);
   readonly isLoadingMore = signal(false);
+  readonly loadMoreError = signal<string | null>(null);
   readonly errorMessage = signal<string | null>(null);
   readonly nextCursor = signal<string | null>(null);
   readonly isComposeOpen = signal(false);
@@ -116,10 +118,13 @@ export class FeedPage implements ViewWillEnter {
       return;
     }
     this.isLoadingMore.set(true);
+    this.loadMoreError.set(null);
     try {
       const page = await this.socialService.getFeed(cursor);
       this.posts.update((current) => [...current, ...page.items]);
       this.nextCursor.set(page.nextCursor);
+    } catch {
+      this.loadMoreError.set(this.i18n.t('feed.errors.loadFailed'));
     } finally {
       this.isLoadingMore.set(false);
     }
@@ -144,6 +149,12 @@ export class FeedPage implements ViewWillEnter {
   toggleSearch(): void {
     this.isSearchOpen.update((open) => !open);
     if (!this.isSearchOpen()) {
+      if (this.searchDebounceHandle !== null) {
+        clearTimeout(this.searchDebounceHandle);
+        this.searchDebounceHandle = null;
+      }
+      this.searchRequestId += 1;
+      this.isSearching.set(false);
       this.searchQuery.set('');
       this.searchResults.set([]);
     }
@@ -151,9 +162,11 @@ export class FeedPage implements ViewWillEnter {
 
   onSearchInput(value: string): void {
     this.searchQuery.set(value);
-    if (this.searchDebounceHandle) {
+    if (this.searchDebounceHandle !== null) {
       clearTimeout(this.searchDebounceHandle);
+      this.searchDebounceHandle = null;
     }
+    const requestId = ++this.searchRequestId;
     const trimmed = value.trim();
     if (trimmed.length === 0) {
       this.searchResults.set([]);
@@ -162,20 +175,28 @@ export class FeedPage implements ViewWillEnter {
     }
     this.isSearching.set(true);
     this.searchDebounceHandle = setTimeout(() => {
-      void this.runSearch(trimmed);
+      this.searchDebounceHandle = null;
+      void this.runSearch(trimmed, requestId);
     }, SEARCH_DEBOUNCE_MS);
   }
 
-  private async runSearch(query: string): Promise<void> {
+  private async runSearch(query: string, requestId: number): Promise<void> {
     try {
       const results = await this.socialService.searchUsers(query);
-      if (this.searchQuery().trim() === query) {
+      if (
+        requestId === this.searchRequestId &&
+        this.searchQuery().trim() === query
+      ) {
         this.searchResults.set(results);
       }
     } catch {
-      this.searchResults.set([]);
+      if (requestId === this.searchRequestId) {
+        this.searchResults.set([]);
+      }
     } finally {
-      this.isSearching.set(false);
+      if (requestId === this.searchRequestId) {
+        this.isSearching.set(false);
+      }
     }
   }
 

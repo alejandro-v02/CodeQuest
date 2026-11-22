@@ -86,6 +86,9 @@
     </div>
 
     @if (nextCursor()) {
+      @if (loadMoreError(); as message) {
+        <p class="error-message">{{ message }}</p>
+      }
       <div class="load-more">
         <ion-button fill="clear" [disabled]="isLoadingMore()" (click)="loadMore()">
           @if (isLoadingMore()) {
