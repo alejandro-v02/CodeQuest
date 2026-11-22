@@ -9,6 +9,7 @@ import { ACHIEVEMENTS_CATALOG } from './achievements.catalog';
 import { Streak } from './entities/streak.entity';
 import { UserAchievement } from './entities/user-achievement.entity';
 import { advanceStreak } from './streak-rules';
+import { rankWeeklyXpRows } from './ranking-rules';
 import { startOfIsoWeekUtc } from './week.util';
 import { XpEvent } from './entities/xp-event.entity';
 import type {
@@ -184,12 +185,7 @@ export class GamificationService {
       .orderBy('"weeklyXp"', 'DESC')
       .getRawMany<{ userId: string; displayName: string; weeklyXp: string }>();
 
-    const ranked: RankingEntry[] = rows.map((row, index) => ({
-      userId: row.userId,
-      displayName: row.displayName,
-      weeklyXp: Number(row.weeklyXp),
-      rank: index + 1,
-    }));
+    const ranked = rankWeeklyXpRows(rows);
 
     const me =
       ranked.find((entry) => entry.userId === currentUserId) ??
