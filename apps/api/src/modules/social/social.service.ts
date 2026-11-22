@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ILike, In, IsNull, LessThan, Not, Repository } from 'typeorm';
+import { In, IsNull, LessThan, Repository } from 'typeorm';
 import { Attempt } from '../exercises/entities/attempt.entity';
 import { ACHIEVEMENTS_CATALOG } from '../gamification/achievements.catalog';
 import { User } from '../users/entities/user.entity';
@@ -88,21 +88,25 @@ export class SocialService {
       return [];
     }
 
-    const matches = await this.userRepo.find({
-      where: [
-        { id: Not(viewerId), username: ILike(`%${trimmed}%`) },
-        { id: Not(viewerId), displayName: ILike(`%${trimmed}%`) },
-      ],
-      take: SEARCH_RESULT_LIMIT,
-    });
-
-    // Exact/prefix username matches first — more useful than displayName
-    // hits when someone is searching for a specific person to follow.
-    const lower = trimmed.toLowerCase();
-    matches.sort(
-      (a, b) =>
-        this.usernameMatchRank(a, lower) - this.usernameMatchRank(b, lower),
-    );
+    const escaped = trimmed.replace(/[\\%_]/g, '\\$&');
+    const pattern = `%${escaped}%`;
+    const matches = await this.userRepo
+      .createQueryBuilder('user')
+      .where('user.id != :viewerId', { viewerId })
+      .andWhere(
+        '(user.username ILIKE :pattern OR user.displayName ILIKE :pattern)',
+        { pattern },
+      )
+      // Rank in the database before limiting, so exact usernames aren't
+      // crowded out by less relevant matches.
+      .orderBy(
+        'CASE WHEN LOWER(user.username) = LOWER(:exact) THEN 0 WHEN LOWER(user.username) LIKE LOWER(:prefix) THEN 1 WHEN LOWER(user.username) LIKE LOWER(:pattern) THEN 2 ELSE 3 END',
+        'ASC',
+      )
+      .addOrderBy('user.id', 'ASC')
+      .setParameters({ exact: escaped, prefix: `${escaped}%` })
+      .take(SEARCH_RESULT_LIMIT)
+      .getMany();
 
     return this.toUserResults(matches, viewerId);
   }
@@ -121,14 +125,6 @@ export class SocialService {
       .getMany();
 
     return this.toUserResults(candidates, viewerId);
-  }
-
-  private usernameMatchRank(user: User, lowerQuery: string): number {
-    const username = user.username?.toLowerCase() ?? '';
-    if (username === lowerQuery) return 0;
-    if (username.startsWith(lowerQuery)) return 1;
-    if (username.includes(lowerQuery)) return 2;
-    return 3;
   }
 
   private async toUserResults(

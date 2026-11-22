@@ -82,3 +82,63 @@ describe('SocialService.setReaction', () => {
     expect(notificationSave).not.toHaveBeenCalled();
   });
 });
+
+describe('SocialService.searchUsers', () => {
+  function createSearchService() {
+    const builder = {
+      where: jest.fn(),
+      andWhere: jest.fn(),
+      orderBy: jest.fn(),
+      addOrderBy: jest.fn(),
+      setParameters: jest.fn(),
+      take: jest.fn(),
+      getMany: jest.fn().mockResolvedValue([]),
+    };
+    for (const method of [
+      'where',
+      'andWhere',
+      'orderBy',
+      'addOrderBy',
+      'setParameters',
+      'take',
+    ] as const) {
+      builder[method].mockReturnValue(builder);
+    }
+
+    const userRepo = { createQueryBuilder: jest.fn(() => builder) };
+    const service = new SocialService(
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      userRepo as never,
+      {} as never,
+      {} as never,
+    );
+    return { builder, service };
+  }
+
+  it('orders exact username matches before applying the result limit', async () => {
+    const { builder, service } = createSearchService();
+
+    await service.searchUsers('viewer-1', 'ada');
+
+    expect(builder.orderBy).toHaveBeenCalledWith(
+      expect.stringContaining('LOWER(user.username) = LOWER(:exact)'),
+      'ASC',
+    );
+    expect(builder.take).toHaveBeenCalledWith(20);
+  });
+
+  it('treats SQL wildcard characters as literal search input', async () => {
+    const { builder, service } = createSearchService();
+
+    await service.searchUsers('viewer-1', '100%_done');
+
+    expect(builder.andWhere).toHaveBeenCalledWith(
+      expect.any(String),
+      { pattern: '%100\\%\\_done%' },
+    );
+  });
+});
