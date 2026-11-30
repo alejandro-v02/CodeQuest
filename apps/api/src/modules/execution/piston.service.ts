@@ -45,7 +45,9 @@ const PISTON_LANGUAGE: Record<
 // Piston's default container config caps run_timeout at 3000ms; exceeding it
 // is a hard 400, not a clamp, so this has to stay at or under that limit.
 const RUN_TIMEOUT_MS = 3_000;
-const COMPILE_TIMEOUT_MS = 10_000;
+// tsc can need more than Piston's default 10 s on a modest machine. Must not
+// exceed PISTON_COMPILE_TIMEOUT in docker-compose.yml (higher is a 400).
+const COMPILE_TIMEOUT_MS = 30_000;
 
 @Injectable()
 export class PistonService {

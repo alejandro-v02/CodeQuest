@@ -26,6 +26,11 @@ services:
     container_name: codequest-piston
     restart: unless-stopped
     privileged: true
+    environment:
+      # Compiling TypeScript can exceed the 10 s default on a modest machine.
+      # Keep in step with COMPILE_TIMEOUT_MS in the API's piston.service.ts.
+      PISTON_COMPILE_TIMEOUT: 30000
+      PISTON_COMPILE_CPU_TIME: 30000
     ports:
       - "${PISTON_PORT:-2000}:2000"
     volumes:

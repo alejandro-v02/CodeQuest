@@ -60,6 +60,8 @@ async function runJob(job) {
       files: [{ name: runtime.file, content: job.code }],
       stdin: job.testCase.input,
       run_timeout: 3000,
+      // Same as the API (see piston.service.ts and docker-compose.yml).
+      compile_timeout: 30_000,
     }),
     // Piston can stall on a job; don't let one request hang the whole run.
     signal: AbortSignal.timeout(60_000),
