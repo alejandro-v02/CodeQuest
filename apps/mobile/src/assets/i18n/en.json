@@ -285,6 +285,9 @@
   "course.module.tiposProfundidad": "Types in depth",
   "course.module.funcionesGenericos": "Functions and generics",
   "course.module.objetosClases": "Objects and classes",
+  "course.module.cadenasEntrada": "Strings and input",
+  "course.module.funcionesMemoria": "Functions and memory",
+  "course.module.clases": "Classes",
 
   "common.comingSoon": "Coming soon",
 
