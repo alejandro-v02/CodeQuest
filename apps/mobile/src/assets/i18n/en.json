@@ -282,6 +282,9 @@
   "course.module.funciones": "Functions in depth",
   "course.module.errores": "Errors and debugging",
   "course.module.proyectos": "Mini projects",
+  "course.module.tiposProfundidad": "Types in depth",
+  "course.module.funcionesGenericos": "Functions and generics",
+  "course.module.objetosClases": "Objects and classes",
 
   "common.comingSoon": "Coming soon",
 

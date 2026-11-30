@@ -30,6 +30,10 @@ const MODULE_TITLE_KEYS: Record<string, string> = {
   'Funciones a fondo': 'course.module.funciones',
   'Errores y depuración': 'course.module.errores',
   'Mini proyectos': 'course.module.proyectos',
+  // TypeScript
+  'Tipos en profundidad': 'course.module.tiposProfundidad',
+  'Funciones y genéricos': 'course.module.funcionesGenericos',
+  'Objetos y clases': 'course.module.objetosClases',
 };
 
 @Component({
