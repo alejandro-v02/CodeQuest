@@ -5,6 +5,7 @@ import { moduloObjetos } from './modulo-objetos';
 import { moduloErrores } from './modulo-errores';
 import { moduloProyectos } from './modulo-proyectos';
 import { moduloTextoColecciones } from './modulo-texto-colecciones';
+import { moduloAsincronia } from './modulo-asincronia';
 
 // Order here is the order in the app. Only ever append: seed.ts matches
 // modules by position, so inserting in the middle would overwrite rows that
@@ -16,4 +17,5 @@ export const typescriptExtraModules: SeedModule[] = [
   moduloErrores,
   moduloProyectos,
   moduloTextoColecciones,
+  moduloAsincronia,
 ];

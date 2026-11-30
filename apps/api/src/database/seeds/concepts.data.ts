@@ -107,6 +107,10 @@ export const conceptsByLanguage: Record<
     { slug: 'metodos-texto', name: 'Métodos de texto' },
     { slug: 'map', name: 'Map' },
     { slug: 'set', name: 'Set' },
+    { slug: 'promesas', name: 'Promesas' },
+    { slug: 'async-await', name: 'Async y await' },
+    { slug: 'tipos-utilidad', name: 'Tipos de utilidad' },
+    { slug: 'proyecto-analizador', name: 'Proyecto: analizador de texto' },
   ],
   cpp: [
     { slug: 'variables-tipos', name: 'Variables y tipos' },
