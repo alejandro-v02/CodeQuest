@@ -34,6 +34,7 @@ const MODULE_TITLE_KEYS: Record<string, string> = {
   'Tipos en profundidad': 'course.module.tiposProfundidad',
   'Funciones y genéricos': 'course.module.funcionesGenericos',
   'Objetos y clases': 'course.module.objetosClases',
+  'Texto y colecciones': 'course.module.textoColecciones',
   // C++
   'Cadenas y entrada': 'course.module.cadenasEntrada',
   'Funciones y memoria': 'course.module.funcionesMemoria',

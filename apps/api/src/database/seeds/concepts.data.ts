@@ -103,6 +103,10 @@ export const conceptsByLanguage: Record<
     { slug: 'proyecto-calculadora', name: 'Proyecto: calculadora tipada' },
     { slug: 'proyecto-inventario', name: 'Proyecto: inventario' },
     { slug: 'proyecto-notas', name: 'Proyecto: notas de estudiantes' },
+    { slug: 'cadenas-plantillas', name: 'Cadenas y plantillas' },
+    { slug: 'metodos-texto', name: 'Métodos de texto' },
+    { slug: 'map', name: 'Map' },
+    { slug: 'set', name: 'Set' },
   ],
   cpp: [
     { slug: 'variables-tipos', name: 'Variables y tipos' },
