@@ -5,6 +5,7 @@ import { javascriptExtraExercises } from './javascript/extra-exercises';
 import { javascriptExtraModules } from './javascript';
 import { moduloFundamentos as typescriptFundamentos } from './typescript/fundamentos';
 import { typescriptExtraModules } from './typescript';
+import { typescriptExtraExercises } from './typescript/extra-exercises';
 import { cppExtraModules } from './cpp';
 import { cppExtraExercises } from './cpp/extra-exercises';
 import { moduloFundamentos as cppFundamentos } from './cpp/fundamentos';
@@ -858,7 +859,10 @@ const extras: Partial<
     exercises: javascriptExtraExercises,
     modules: javascriptExtraModules,
   },
-  typescript: { exercises: {}, modules: typescriptExtraModules },
+  typescript: {
+    exercises: typescriptExtraExercises,
+    modules: typescriptExtraModules,
+  },
   cpp: { exercises: cppExtraExercises, modules: cppExtraModules },
 };
 
