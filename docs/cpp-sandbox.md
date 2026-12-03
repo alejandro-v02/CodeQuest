@@ -26,8 +26,10 @@ Cada caso de prueba entrega la entrada **un valor por línea** por la entrada es
 | Clases                      | Clases y objetos, Constructores y encapsulación, Herencia y polimorfismo             |
 | Errores y depuración        | Leer errores del compilador, Excepciones                                             |
 | Mini proyectos              | Calculadora, Inventario, Notas de estudiantes                                        |
+| Colecciones y algoritmos    | Map, Set, Algoritmos: ordenar y buscar, Algoritmos: transformar y contar             |
+| C++ moderno                 | Plantillas de función, Plantillas de clase, Punteros inteligentes, Proyecto: agenda de contactos |
 
 
 ## Estado
 
-Las 22 lecciones están escritas, con sus ejercicios verificados en Piston (`npm run verify:piston`), y C++ está disponible en la app. Para comprobar la ruta completa a través de la API: `npm run smoke -- cpp`.
+Las 30 lecciones están escritas, con sus ejercicios verificados en Piston (`npm run verify:piston`), y C++ está disponible en la app. Para comprobar la ruta completa a través de la API: `npm run smoke -- cpp`.
