@@ -138,5 +138,9 @@ export const conceptsByLanguage: Record<
     { slug: 'proyecto-calculadora', name: 'Proyecto: calculadora' },
     { slug: 'proyecto-inventario', name: 'Proyecto: inventario' },
     { slug: 'proyecto-notas', name: 'Proyecto: notas de estudiantes' },
+    { slug: 'map', name: 'Map' },
+    { slug: 'set', name: 'Set' },
+    { slug: 'algoritmos-ordenar', name: 'Algoritmos: ordenar y buscar' },
+    { slug: 'algoritmos-transformar', name: 'Algoritmos: transformar y contar' },
   ],
 };

@@ -40,6 +40,7 @@ const MODULE_TITLE_KEYS: Record<string, string> = {
   'Cadenas y entrada': 'course.module.cadenasEntrada',
   'Funciones y memoria': 'course.module.funcionesMemoria',
   Clases: 'course.module.clases',
+  'Colecciones y algoritmos': 'course.module.coleccionesAlgoritmos',
 };
 
 @Component({

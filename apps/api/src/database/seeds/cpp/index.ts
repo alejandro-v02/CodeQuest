@@ -4,6 +4,7 @@ import { moduloMemoria } from './modulo-memoria';
 import { moduloClases } from './modulo-clases';
 import { moduloErrores } from './modulo-errores';
 import { moduloProyectos } from './modulo-proyectos';
+import { moduloColecciones } from './modulo-colecciones';
 
 // Order here is the order in the app, after the base "Fundamentos" module.
 // Only ever append: seed.ts matches modules by position, so inserting in the
@@ -14,4 +15,5 @@ export const cppExtraModules: SeedModule[] = [
   moduloClases,
   moduloErrores,
   moduloProyectos,
+  moduloColecciones,
 ];
