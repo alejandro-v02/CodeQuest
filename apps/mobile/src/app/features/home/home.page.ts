@@ -41,6 +41,7 @@ const MODULE_TITLE_KEYS: Record<string, string> = {
   'Funciones y memoria': 'course.module.funcionesMemoria',
   Clases: 'course.module.clases',
   'Colecciones y algoritmos': 'course.module.coleccionesAlgoritmos',
+  'C++ moderno': 'course.module.cppModerno',
 };
 
 @Component({

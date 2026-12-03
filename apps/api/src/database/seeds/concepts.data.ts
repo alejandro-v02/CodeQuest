@@ -142,5 +142,9 @@ export const conceptsByLanguage: Record<
     { slug: 'set', name: 'Set' },
     { slug: 'algoritmos-ordenar', name: 'Algoritmos: ordenar y buscar' },
     { slug: 'algoritmos-transformar', name: 'Algoritmos: transformar y contar' },
+    { slug: 'plantillas-funcion', name: 'Plantillas de función' },
+    { slug: 'plantillas-clase', name: 'Plantillas de clase' },
+    { slug: 'punteros-inteligentes', name: 'Punteros inteligentes' },
+    { slug: 'proyecto-agenda', name: 'Proyecto: agenda de contactos' },
   ],
 };
