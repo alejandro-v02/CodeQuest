@@ -1,6 +1,6 @@
 import type { SeedModule } from '../curriculum.data';
 import { md } from '../md';
-import { FIN, INCLUDES, PLANTILLA } from './common';
+import { INCLUDES } from './common';
 
 export const moduloClases: SeedModule = {
   title: 'Clases',

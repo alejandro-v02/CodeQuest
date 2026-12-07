@@ -19,7 +19,10 @@ import { Repository } from 'typeorm';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAccessGuard } from '../auth/guards/jwt-access.guard';
 import { Exercise } from '../exercises/entities/exercise.entity';
-import { User, type ProgrammingLanguageSlug } from '../users/entities/user.entity';
+import {
+  User,
+  type ProgrammingLanguageSlug,
+} from '../users/entities/user.entity';
 import type { PublicUser } from '../users/users.mapper';
 import { AiUsageService } from './ai-usage.service';
 import { AiService } from './ai.service';
@@ -100,7 +103,9 @@ export class AiController {
     const parsed = plainToInstance(GeneratedHintDto, raw);
     const errors = await validate(parsed);
     if (errors.length > 0) {
-      throw new ServiceUnavailableException('La IA no devolvió una pista válida.');
+      throw new ServiceUnavailableException(
+        'La IA no devolvió una pista válida.',
+      );
     }
 
     const hint = await this.hintRepo.save(
@@ -163,7 +168,10 @@ export class AiController {
     });
     if (cached) {
       await this.aiUsageService.record(user.id, 'placement', true);
-      return cached.questions.map(({ prompt, options }) => ({ prompt, options }));
+      return cached.questions.map(({ prompt, options }) => ({
+        prompt,
+        options,
+      }));
     }
 
     const raw = await this.aiService.generateJson(
@@ -214,7 +222,9 @@ export class AiController {
     }
 
     const assignedDifficulty = difficultyFromScore(correct);
-    await this.userRepo.update(user.id, { placementDifficulty: assignedDifficulty });
+    await this.userRepo.update(user.id, {
+      placementDifficulty: assignedDifficulty,
+    });
     await this.aiUsageService.record(user.id, 'placement', true);
     return { assignedDifficulty };
   }

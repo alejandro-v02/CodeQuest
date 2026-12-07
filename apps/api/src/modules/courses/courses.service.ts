@@ -188,7 +188,11 @@ export class CoursesService {
       await this.progressRepo.save(
         this.progressRepo.create({ userId, lessonId }),
       );
-      await this.gamificationService.awardLessonXp(userId, lessonId, detail.xpReward);
+      await this.gamificationService.awardLessonXp(
+        userId,
+        lessonId,
+        detail.xpReward,
+      );
     }
     return this.getLessonDetail(lessonId, userId);
   }

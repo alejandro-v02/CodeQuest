@@ -12,7 +12,10 @@ import { User } from '../users/entities/user.entity';
 import type { CreatePostDto } from './dto/create-post.dto';
 import type { CreateSocialReportDto } from './dto/create-social-report.dto';
 import { Follow } from './entities/follow.entity';
-import { Notification, type NotificationType } from './entities/notification.entity';
+import {
+  Notification,
+  type NotificationType,
+} from './entities/notification.entity';
 import { Post } from './entities/post.entity';
 import { PostComment } from './entities/post-comment.entity';
 import {
@@ -415,9 +418,11 @@ export class SocialService {
     const authorIds = [...new Set(comments.map((c) => c.authorId))];
     const authors = await this.userRepo.findBy({ id: In(authorIds) });
     const authorMap = new Map(authors.map((a) => [a.id, a]));
-    return comments.reverse().map((comment) =>
-      this.toCommentDto(comment, authorMap.get(comment.authorId)),
-    );
+    return comments
+      .reverse()
+      .map((comment) =>
+        this.toCommentDto(comment, authorMap.get(comment.authorId)),
+      );
   }
 
   async deleteComment(authorId: string, commentId: string): Promise<void> {

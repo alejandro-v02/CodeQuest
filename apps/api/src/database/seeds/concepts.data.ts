@@ -141,7 +141,10 @@ export const conceptsByLanguage: Record<
     { slug: 'map', name: 'Map' },
     { slug: 'set', name: 'Set' },
     { slug: 'algoritmos-ordenar', name: 'Algoritmos: ordenar y buscar' },
-    { slug: 'algoritmos-transformar', name: 'Algoritmos: transformar y contar' },
+    {
+      slug: 'algoritmos-transformar',
+      name: 'Algoritmos: transformar y contar',
+    },
     { slug: 'plantillas-funcion', name: 'Plantillas de función' },
     { slug: 'plantillas-clase', name: 'Plantillas de clase' },
     { slug: 'punteros-inteligentes', name: 'Punteros inteligentes' },

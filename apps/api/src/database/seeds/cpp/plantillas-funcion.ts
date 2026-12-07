@@ -1,6 +1,6 @@
 import type { SeedLesson } from '../curriculum.data';
 import { md } from '../md';
-import { FIN, INCLUDES_EXT } from './common';
+import { INCLUDES_EXT } from './common';
 
 export const plantillasFuncion: SeedLesson = {
   title: 'Plantillas de función',

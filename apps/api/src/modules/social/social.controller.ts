@@ -172,9 +172,7 @@ export class SocialController {
   async getUnreadNotificationsCount(
     @CurrentUser() user: PublicUser,
   ): Promise<{ count: number }> {
-    const count = await this.socialService.getUnreadNotificationsCount(
-      user.id,
-    );
+    const count = await this.socialService.getUnreadNotificationsCount(user.id);
     return { count };
   }
 

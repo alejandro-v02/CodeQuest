@@ -71,7 +71,7 @@ describe('SocialService.setReaction', () => {
       {} as never,
       {} as never,
       {
-        create: jest.fn((row) => row),
+        create: jest.fn((row: object) => row),
         save: notificationSave,
       } as never,
     );
@@ -136,10 +136,9 @@ describe('SocialService.searchUsers', () => {
 
     await service.searchUsers('viewer-1', '100%_done');
 
-    expect(builder.andWhere).toHaveBeenCalledWith(
-      expect.any(String),
-      { pattern: '%100\\%\\_done%' },
-    );
+    expect(builder.andWhere).toHaveBeenCalledWith(expect.any(String), {
+      pattern: '%100\\%\\_done%',
+    });
   });
 });
 
@@ -177,7 +176,11 @@ describe('SocialService.getHeatmap', () => {
 
     try {
       await service.getHeatmap('user-1', 'user-1');
-      const since = queryBuilder.andWhere.mock.calls[0][1].since as Date;
+      const [, params] = queryBuilder.andWhere.mock.calls[0] as unknown as [
+        string,
+        { since: Date },
+      ];
+      const { since } = params;
       expect(since.toISOString()).toBe('2025-11-23T00:00:00.000Z');
     } finally {
       jest.useRealTimers();

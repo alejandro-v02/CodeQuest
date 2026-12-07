@@ -135,7 +135,9 @@ export class AiService {
       if (isQuotaError(error)) {
         throw this.onQuotaExceeded();
       }
-      this.logger.error(`OpenAI embedding request failed: ${this.describe(error)}`);
+      this.logger.error(
+        `OpenAI embedding request failed: ${this.describe(error)}`,
+      );
       throw new ServiceUnavailableException('No se pudo generar el embedding.');
     }
   }
