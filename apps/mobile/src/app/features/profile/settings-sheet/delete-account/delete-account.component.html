@@ -1,0 +1,34 @@
+@if (!isConfirming()) {
+  <button type="button" class="reveal-button" (click)="start()">
+    <ion-icon name="trash-outline"></ion-icon>
+    {{ 'profile.deleteAccount.button' | translate }}
+  </button>
+} @else {
+  <div class="panel">
+    <p class="warning">{{ 'profile.deleteAccount.warning' | translate }}</p>
+
+    <label for="confirm-email">
+      {{ confirmLabel() }}
+    </label>
+    <input
+      id="confirm-email"
+      type="email"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      [value]="typedEmail()"
+      (input)="onInput($event)"
+    />
+
+    @if (errorMessage(); as message) {
+      <p class="error-message" role="alert">{{ message }}</p>
+    }
+
+    <ion-button expand="block" color="danger" [disabled]="!canDelete()" (click)="confirm()">
+      {{ (isDeleting() ? 'profile.deleteAccount.deleting' : 'profile.deleteAccount.confirm') | translate }}
+    </ion-button>
+    <ion-button expand="block" fill="clear" [disabled]="isDeleting()" (click)="cancel()">
+      {{ 'profile.deleteAccount.cancel' | translate }}
+    </ion-button>
+  </div>
+}

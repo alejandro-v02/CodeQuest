@@ -61,6 +61,8 @@
         <ion-icon slot="start" name="log-out-outline"></ion-icon>
         {{ 'profile.logoutButton' | translate }}
       </ion-button>
+
+      <app-delete-account (expanded)="expandSheet()" (deleted)="closed.emit()"></app-delete-account>
     </ion-content>
   </ng-template>
 </ion-modal>

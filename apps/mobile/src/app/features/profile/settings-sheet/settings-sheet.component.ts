@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonModal, IonToggle } from '@ionic/angular';
 import { AnalyticsService } from '../../../core/services/analytics.service';
@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { I18nService, type AppLanguage } from '../../../core/services/i18n.service';
 import { NotificationsService } from '../../../core/services/notifications.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { DeleteAccountComponent } from './delete-account/delete-account.component';
 
 // Bottom sheet opened from the gear in the Profile header: app preferences
 // (language, daily reminder) plus the account actions (admin panel, logout).
@@ -13,7 +14,15 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
   selector: 'app-settings-sheet',
   templateUrl: './settings-sheet.component.html',
   styleUrls: ['./settings-sheet.component.scss'],
-  imports: [IonButton, IonContent, IonIcon, IonModal, IonToggle, TranslatePipe],
+  imports: [
+    IonButton,
+    IonContent,
+    IonIcon,
+    IonModal,
+    IonToggle,
+    TranslatePipe,
+    DeleteAccountComponent,
+  ],
 })
 export class SettingsSheetComponent {
   private readonly authService = inject(AuthService);
@@ -27,6 +36,8 @@ export class SettingsSheetComponent {
 
   readonly reminderEnabled = signal(false);
   readonly errorMessage = signal<string | null>(null);
+
+  private readonly modal = viewChild.required(IonModal);
 
   constructor() {
     // The reminder state lives in device storage, so it's read each time the
@@ -67,6 +78,10 @@ export class SettingsSheetComponent {
     } catch {
       this.errorMessage.set(this.i18n.t('profile.errors.reminderUpdateFailed'));
     }
+  }
+
+  expandSheet(): void {
+    void this.modal().setCurrentBreakpoint(0.92);
   }
 
   openAdmin(): void {
