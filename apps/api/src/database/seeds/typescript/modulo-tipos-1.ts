@@ -323,6 +323,44 @@ Los alias pequeños se pueden combinar entre sí para construir tipos más grand
           { input: '1\n3', expectedOutput: 'ok 0.33', isHidden: true },
         ],
       },
+      {
+        type: 'quiz',
+        prompt: '¿Qué propiedades debe tener un valor de tipo `Empleado`?',
+        difficulty: 2,
+        payload: {
+          code: 'type Persona = { nombre: string };\ntype Empleado = Persona & { cargo: string };',
+          options: [
+            'Solo nombre',
+            'nombre y cargo',
+            'Solo cargo',
+            'nombre o cargo, a elegir',
+          ],
+          correctIndex: 1,
+        },
+      },
+      {
+        type: 'fill',
+        prompt:
+          'Crea el alias de una función que recibe dos números y devuelve otro.',
+        difficulty: 2,
+        payload: {
+          template: '{{0}} Operacion = (a: number, b: number) {{1}} number;',
+          blanks: ['type', '=>'],
+        },
+      },
+      {
+        type: 'code',
+        prompt:
+          'Con el alias `Operacion`, lee dos números y una palabra (`suma` o `resta`), cada uno en su línea, e imprime el resultado.',
+        starterCode: `${ENTRADA}type Operacion = (a: number, b: number) => number;\n\nconst a: number = Number(lineas[0]);\nconst b: number = Number(lineas[1]);\nconst nombre: string = lineas[2];\n// TODO\n`,
+        solution: `${ENTRADA}type Operacion = (a: number, b: number) => number;\n\nconst a: number = Number(lineas[0]);\nconst b: number = Number(lineas[1]);\nconst nombre: string = lineas[2];\nconst suma: Operacion = (x, y) => x + y;\nconst resta: Operacion = (x, y) => x - y;\nconst operacion: Operacion = nombre === 'suma' ? suma : resta;\nconsole.log(operacion(a, b));\n`,
+        difficulty: 2,
+        testCases: [
+          { input: '8\n3\nsuma', expectedOutput: '11', isHidden: false },
+          { input: '8\n3\nresta', expectedOutput: '5', isHidden: false },
+          { input: '2\n9\nresta', expectedOutput: '-7', isHidden: true },
+        ],
+      },
     ],
   },
 ];
