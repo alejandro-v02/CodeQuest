@@ -4,11 +4,12 @@ import { UserAchievement } from '../gamification/entities/user-achievement.entit
 import { User } from './entities/user.entity';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
+import { AccountDeletionService } from './account-deletion.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([User, UserAchievement])],
   controllers: [UsersController],
-  providers: [UsersService],
+  providers: [UsersService, AccountDeletionService],
   exports: [UsersService],
 })
 export class UsersModule {}
