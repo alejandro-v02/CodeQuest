@@ -1,5 +1,7 @@
 # CodeQuest
 
+[![API](https://github.com/alejandro-v02/CodeQuest/actions/workflows/api.yml/badge.svg)](https://github.com/alejandro-v02/CodeQuest/actions/workflows/api.yml)
+
 App móvil de aprendizaje de programación personalizado: prueba de nivel, rutas de aprendizaje adaptativas, editor de código ejecutable en sandbox, IA tutora y gamificación (XP, rachas, logros).
 
 Lenguajes: **Python, JavaScript, TypeScript y C++**, con ruta completa de principiante a mini proyectos (motor de contenido extensible a otros lenguajes).
