@@ -428,5 +428,23 @@
   "profile.deleteAccount.confirm": "Delete permanently",
   "profile.deleteAccount.deleting": "Deleting…",
   "profile.deleteAccount.cancel": "Cancel",
-  "profile.deleteAccount.error": "Your account could not be deleted. Check your connection and try again."
+  "profile.deleteAccount.error": "Your account could not be deleted. Check your connection and try again.",
+
+  "privacy.title": "Privacy",
+  "privacy.updated": "Last updated: December 6, 2026",
+  "privacy.intro": "What data CodeQuest processes, why, and how to exercise your rights under Colombian Law 1581 of 2012.",
+  "privacy.dataTitle": "What we store",
+  "privacy.dataBody": "Your email, name and encrypted password (or your GitHub id); your profile; your progress, attempts and the code you submit in exercises; XP, streaks and achievements; what you post in the community and your classes; and basic usage events measured on our own server. We never ask for location, contacts, photos or microphone.",
+  "privacy.useTitle": "What we use it for",
+  "privacy.useBody": "To sign you in, save your progress, show rankings and the community, prevent abuse and improve the content. We do not sell your data or show ads.",
+  "privacy.shareTitle": "Who we share it with",
+  "privacy.shareBody": "When you ask to have an error explained, the exercise code and the error message are sent to OpenAI, without your name or email: do not write personal data inside your code. GitHub is involved only if you sign in with GitHub, and the email provider receives your address to deliver the instructor code.",
+  "privacy.visibleTitle": "What others can see",
+  "privacy.visibleBody": "Your display name, icon, XP and posts. The instructor of a class sees its members’ progress. Your email is never shown to other users.",
+  "privacy.keepTitle": "How long we keep it",
+  "privacy.keepBody": "While your account exists. Deleting it erases your account, progress, posts, comments and the classes you created; usage statistics remain without any identifier of yours.",
+  "privacy.rightsTitle": "Your rights",
+  "privacy.rightsBody": "You can access, update, correct and delete your data. To delete your account go to Profile, Settings, Delete my account. For other requests write to the contact email on CodeQuest’s Google Play listing, or contact the Superintendencia de Industria y Comercio.",
+  "privacy.minorsTitle": "Minors",
+  "privacy.minorsBody": "If you are under age, use CodeQuest with your parent’s or guardian’s permission."
 }

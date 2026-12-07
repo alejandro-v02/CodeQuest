@@ -24,6 +24,10 @@ export const routes: Routes = [
       import('./features/auth/instructor-login.page').then((m) => m.InstructorLoginPage),
   },
   {
+    path: 'privacy',
+    loadComponent: () => import('./features/privacy/privacy.page').then((m) => m.PrivacyPage),
+  },
+  {
     path: 'onboarding',
     canActivate: [authGuard, onboardingNotDoneGuard],
     loadComponent: () =>

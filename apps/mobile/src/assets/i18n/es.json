@@ -428,5 +428,23 @@
   "profile.deleteAccount.confirm": "Eliminar definitivamente",
   "profile.deleteAccount.deleting": "Eliminando…",
   "profile.deleteAccount.cancel": "Cancelar",
-  "profile.deleteAccount.error": "No se pudo eliminar tu cuenta. Revisa tu conexión e inténtalo de nuevo."
+  "profile.deleteAccount.error": "No se pudo eliminar tu cuenta. Revisa tu conexión e inténtalo de nuevo.",
+
+  "privacy.title": "Privacidad",
+  "privacy.updated": "Última actualización: 6 de diciembre de 2026",
+  "privacy.intro": "Qué datos trata CodeQuest, para qué, y cómo ejercer tus derechos según la Ley 1581 de 2012 de Colombia.",
+  "privacy.dataTitle": "Qué datos guardamos",
+  "privacy.dataBody": "Tu correo, nombre y contraseña cifrada (o tu identificador de GitHub); tu perfil; tu avance, intentos y código enviado en los ejercicios; XP, rachas y logros; lo que publiques en la comunidad y tus fichas; y eventos básicos de uso medidos en nuestro propio servidor. No pedimos ubicación, contactos, fotos ni micrófono.",
+  "privacy.useTitle": "Para qué los usamos",
+  "privacy.useBody": "Para iniciar sesión, guardar tu avance, mostrar clasificaciones y la comunidad, evitar abusos y mejorar los contenidos. No vendemos tus datos ni mostramos publicidad.",
+  "privacy.shareTitle": "Con quién se comparten",
+  "privacy.shareBody": "Cuando pides explicar un error, el código del ejercicio y el mensaje de error se envían a OpenAI, sin tu nombre ni tu correo: no escribas datos personales dentro del código. GitHub interviene solo si inicias sesión con GitHub, y el proveedor de correo recibe tu dirección para enviar el código de instructor.",
+  "privacy.visibleTitle": "Qué ven otras personas",
+  "privacy.visibleBody": "Tu nombre visible, ícono, XP y publicaciones. El instructor de una ficha ve el progreso de sus integrantes. Tu correo no se muestra a otros usuarios.",
+  "privacy.keepTitle": "Cuánto tiempo los conservamos",
+  "privacy.keepBody": "Mientras tu cuenta exista. Al eliminarla se borran tu cuenta, progreso, publicaciones, comentarios y las fichas que creaste; las estadísticas de uso quedan sin ningún identificador tuyo.",
+  "privacy.rightsTitle": "Tus derechos",
+  "privacy.rightsBody": "Puedes conocer, actualizar, rectificar y eliminar tus datos. Para borrar la cuenta ve a Perfil, Ajustes, Eliminar mi cuenta. Para otras solicitudes escribe al correo de contacto de la ficha de CodeQuest en Google Play, o acude a la Superintendencia de Industria y Comercio.",
+  "privacy.minorsTitle": "Menores de edad",
+  "privacy.minorsBody": "Si eres menor de edad, usa CodeQuest con autorización de tu padre, madre o acudiente."
 }

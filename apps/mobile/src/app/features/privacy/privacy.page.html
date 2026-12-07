@@ -1,0 +1,15 @@
+<app-page-header [title]="'privacy.title' | translate" [showBack]="true" (back)="goBack()"></app-page-header>
+
+<ion-content>
+  <article class="policy">
+    <p class="updated">{{ 'privacy.updated' | translate }}</p>
+    <p>{{ 'privacy.intro' | translate }}</p>
+
+    @for (section of sections; track section) {
+      <section>
+        <h2>{{ 'privacy.' + section + 'Title' | translate }}</h2>
+        <p>{{ 'privacy.' + section + 'Body' | translate }}</p>
+      </section>
+    }
+  </article>
+</ion-content>
