@@ -1,6 +1,7 @@
 # CodeQuest
 
 [![API](https://github.com/alejandro-v02/CodeQuest/actions/workflows/api.yml/badge.svg)](https://github.com/alejandro-v02/CodeQuest/actions/workflows/api.yml)
+[![Mobile](https://github.com/alejandro-v02/CodeQuest/actions/workflows/mobile.yml/badge.svg)](https://github.com/alejandro-v02/CodeQuest/actions/workflows/mobile.yml)
 
 App móvil de aprendizaje de programación personalizado: prueba de nivel, rutas de aprendizaje adaptativas, editor de código ejecutable en sandbox, IA tutora y gamificación (XP, rachas, logros).
 
