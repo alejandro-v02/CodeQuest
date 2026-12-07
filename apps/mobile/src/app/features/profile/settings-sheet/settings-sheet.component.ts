@@ -84,6 +84,11 @@ export class SettingsSheetComponent {
     void this.modal().setCurrentBreakpoint(0.92);
   }
 
+  openPrivacy(): void {
+    this.closed.emit();
+    void this.router.navigateByUrl('/privacy');
+  }
+
   openAdmin(): void {
     this.closed.emit();
     void this.router.navigateByUrl('/admin');

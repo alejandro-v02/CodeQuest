@@ -67,6 +67,11 @@
         {{ 'auth.continueWithGithub' | translate }}
       </ion-button>
 
+      <p class="privacy-notice">
+        {{ 'auth.register.privacyNotice' | translate }}
+        <a routerLink="/privacy">{{ 'auth.register.privacyLink' | translate }}</a>
+      </p>
+
       <p class="switch-link">
         {{ 'auth.register.switchPrompt' | translate }} <a routerLink="/auth/login">{{ 'auth.register.switchLink' | translate }}</a>
       </p>

@@ -446,5 +446,9 @@
   "privacy.rightsTitle": "Tus derechos",
   "privacy.rightsBody": "Puedes conocer, actualizar, rectificar y eliminar tus datos. Para borrar la cuenta ve a Perfil, Ajustes, Eliminar mi cuenta. Para otras solicitudes escribe al correo de contacto de la ficha de CodeQuest en Google Play, o acude a la Superintendencia de Industria y Comercio.",
   "privacy.minorsTitle": "Menores de edad",
-  "privacy.minorsBody": "Si eres menor de edad, usa CodeQuest con autorización de tu padre, madre o acudiente."
+  "privacy.minorsBody": "Si eres menor de edad, usa CodeQuest con autorización de tu padre, madre o acudiente.",
+
+  "auth.register.privacyNotice": "Al crear tu cuenta aceptas la",
+  "auth.register.privacyLink": "Política de privacidad",
+  "profile.privacyPolicy": "Política de privacidad"
 }

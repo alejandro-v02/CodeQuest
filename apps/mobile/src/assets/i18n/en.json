@@ -446,5 +446,9 @@
   "privacy.rightsTitle": "Your rights",
   "privacy.rightsBody": "You can access, update, correct and delete your data. To delete your account go to Profile, Settings, Delete my account. For other requests write to the contact email on CodeQuest’s Google Play listing, or contact the Superintendencia de Industria y Comercio.",
   "privacy.minorsTitle": "Minors",
-  "privacy.minorsBody": "If you are under age, use CodeQuest with your parent’s or guardian’s permission."
+  "privacy.minorsBody": "If you are under age, use CodeQuest with your parent’s or guardian’s permission.",
+
+  "auth.register.privacyNotice": "By creating your account you accept the",
+  "auth.register.privacyLink": "Privacy policy",
+  "profile.privacyPolicy": "Privacy policy"
 }
