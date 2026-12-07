@@ -85,4 +85,60 @@ export const typescriptExtraExercises: Record<string, SeedExercise[]> = {
       ],
     },
   ],
+  Condicionales: [
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'const dia: number = 2;\nswitch (dia) {\n  case 1:\n    console.log("lunes");\n    break;\n  case 2:\n    console.log("martes");\n  case 3:\n    console.log("miércoles");\n    break;\n}',
+        options: [
+          'martes',
+          'martes y miércoles',
+          'miércoles',
+          'No imprime nada',
+        ],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt:
+        'Usa el operador que toma `"invitado"` solo si `nombre` es `null` o `undefined`.',
+      difficulty: 2,
+      payload: {
+        template: 'const visible: string = nombre {{0}} "invitado";',
+        blanks: ['??'],
+      },
+    },
+    {
+      type: 'sort',
+      prompt: 'Ordena las líneas que clasifican la temperatura.',
+      difficulty: 1,
+      payload: {
+        blocks: [
+          'if (temperatura > 30) {',
+          '  console.log("calor");',
+          '} else if (temperatura > 15) {',
+          '  console.log("templado");',
+          '} else {',
+          '  console.log("frío");',
+          '}',
+        ],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee tres números (uno por línea) e imprime el mayor. No uses `Math.max`.',
+      starterCode: `${ENTRADA}const a: number = Number(lineas[0]);\nconst b: number = Number(lineas[1]);\nconst c: number = Number(lineas[2]);\n`,
+      solution: `${ENTRADA}const a: number = Number(lineas[0]);\nconst b: number = Number(lineas[1]);\nconst c: number = Number(lineas[2]);\nlet mayor: number = a;\nif (b > mayor) {\n  mayor = b;\n}\nif (c > mayor) {\n  mayor = c;\n}\nconsole.log(mayor);\n`,
+      difficulty: 2,
+      testCases: [
+        { input: '3\n9\n5', expectedOutput: '9', isHidden: false },
+        { input: '7\n2\n1', expectedOutput: '7', isHidden: false },
+        { input: '-4\n-9\n-1', expectedOutput: '-1', isHidden: true },
+      ],
+    },
+  ],
 };
