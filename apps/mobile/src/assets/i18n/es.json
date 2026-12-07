@@ -420,5 +420,13 @@
   "groups.instructorOnlyNote": "¿Eres instructor? Ingresa con tu correo institucional para poder crear fichas.",
   "groups.errors.instructorOnly": "Solo los instructores verificados pueden crear fichas.",
 
-  "auth.login.errors.tooManyAttempts": "Demasiados intentos. Espera un minuto y vuelve a intentarlo."
+  "auth.login.errors.tooManyAttempts": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+
+  "profile.deleteAccount.button": "Eliminar mi cuenta",
+  "profile.deleteAccount.warning": "Se borrarán para siempre tu progreso, XP, publicaciones y las fichas que creaste. No se puede deshacer.",
+  "profile.deleteAccount.confirmLabel": "Escribe {email} para confirmar",
+  "profile.deleteAccount.confirm": "Eliminar definitivamente",
+  "profile.deleteAccount.deleting": "Eliminando…",
+  "profile.deleteAccount.cancel": "Cancelar",
+  "profile.deleteAccount.error": "No se pudo eliminar tu cuenta. Revisa tu conexión e inténtalo de nuevo."
 }

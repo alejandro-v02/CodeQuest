@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Browser } from '@capacitor/browser';
+import { Preferences } from '@capacitor/preferences';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { TokenStorageService } from './token-storage.service';
@@ -117,6 +118,20 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
+    await this.clearSession();
+  }
+
+  // Permanently erases the account on the server, then everything this device
+  // kept for it (tokens and the offline copy of its lessons).
+  async deleteAccount(confirmEmail: string): Promise<void> {
+    const userId = this._currentUser()?.id;
+    await firstValueFrom(
+      this.http.delete<void>(`${environment.apiUrl}/users/me`, { body: { confirmEmail } }),
+    );
+
+    const { keys } = await Preferences.keys();
+    const ownKeys = keys.filter((key) => key.startsWith(`codequest.cache.${userId}.`));
+    await Promise.all(ownKeys.map((key) => Preferences.remove({ key })));
     await this.clearSession();
   }
 

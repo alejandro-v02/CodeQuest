@@ -420,5 +420,13 @@
   "groups.instructorOnlyNote": "Are you an instructor? Sign in with your institutional email to create classes.",
   "groups.errors.instructorOnly": "Only verified instructors can create classes.",
 
-  "auth.login.errors.tooManyAttempts": "Too many attempts. Wait a minute and try again."
+  "auth.login.errors.tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+
+  "profile.deleteAccount.button": "Delete my account",
+  "profile.deleteAccount.warning": "Your progress, XP, posts and the classes you created will be erased for good. This cannot be undone.",
+  "profile.deleteAccount.confirmLabel": "Type {email} to confirm",
+  "profile.deleteAccount.confirm": "Delete permanently",
+  "profile.deleteAccount.deleting": "Deleting…",
+  "profile.deleteAccount.cancel": "Cancel",
+  "profile.deleteAccount.error": "Your account could not be deleted. Check your connection and try again."
 }
