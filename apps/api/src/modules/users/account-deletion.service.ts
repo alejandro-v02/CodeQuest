@@ -7,6 +7,7 @@ import { DataSource, EntityManager, In } from 'typeorm';
 import { AiInteraction } from '../ai/entities/ai-interaction.entity';
 import { AnalyticsEvent } from '../analytics/entities/analytics-event.entity';
 import { InstructorCode } from '../auth/instructor/instructor-code.entity';
+import { PasswordResetCode } from '../auth/password-reset/password-reset-code.entity';
 import { UserProgress } from '../courses/entities/user-progress.entity';
 import { Attempt } from '../exercises/entities/attempt.entity';
 import { ExerciseReport } from '../exercises/entities/exercise-report.entity';
@@ -56,6 +57,9 @@ export class AccountDeletionService {
       await manager.update(AiInteraction, { userId }, { userId: null });
 
       await manager.delete(InstructorCode, { email: user.email });
+      await manager.delete(PasswordResetCode, {
+        email: user.email.toLowerCase(),
+      });
       await manager.delete(User, { id: userId });
     });
   }

@@ -4,7 +4,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Raw, Repository } from 'typeorm';
 import { UserAchievement } from '../gamification/entities/user-achievement.entity';
 import { User } from './entities/user.entity';
 import type { UpdateOnboardingDto } from './dto/update-onboarding.dto';
@@ -28,6 +28,21 @@ export class UsersService {
 
   findByEmail(email: string): Promise<User | null> {
     return this.usersRepository.findOne({ where: { email } });
+  }
+
+  // Accounts keep the email as it was typed at sign-up.
+  findByEmailInsensitive(email: string): Promise<User | null> {
+    return this.usersRepository.findOne({
+      where: {
+        email: Raw((column) => `LOWER(${column}) = :email`, {
+          email: email.toLowerCase(),
+        }),
+      },
+    });
+  }
+
+  async setPasswordHash(id: string, passwordHash: string): Promise<void> {
+    await this.usersRepository.update(id, { passwordHash });
   }
 
   findById(id: string): Promise<User | null> {
