@@ -95,4 +95,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/social/profile/public-profile.page').then((m) => m.PublicProfilePage),
   },
+  {
+    // Unknown or outdated links land on Home; the guards send guests to login.
+    path: '**',
+    redirectTo: 'tabs/home',
+  },
 ];
