@@ -5,7 +5,11 @@ import type { User } from './entities/user.entity';
 // something this type needs to carry.
 export type PublicUser = Omit<
   User,
-  'passwordHash' | 'githubId' | 'placementDifficulty' | 'xp'
+  | 'passwordHash'
+  | 'passwordChangedAt'
+  | 'githubId'
+  | 'placementDifficulty'
+  | 'xp'
 >;
 
 export function toPublicUser(user: User): PublicUser {

@@ -8,6 +8,7 @@ import { UsersService } from '../../users/users.service';
 import { toPublicUser } from '../../users/users.mapper';
 import type { PublicUser } from '../../users/users.mapper';
 import type { JwtPayload } from '../types/jwt-payload';
+import { isTokenStale } from '../session-validity';
 
 function extractRefreshTokenFromBody(request: Request): string | null {
   const body = request.body as { refreshToken?: unknown } | undefined;
@@ -34,6 +35,9 @@ export class JwtRefreshStrategy extends PassportStrategy(
     const user = await this.usersService.findById(payload.sub);
     if (!user) {
       throw new UnauthorizedException('User no longer exists');
+    }
+    if (isTokenStale(payload.iat, user.passwordChangedAt)) {
+      throw new UnauthorizedException('Session expired');
     }
     return toPublicUser(user);
   }

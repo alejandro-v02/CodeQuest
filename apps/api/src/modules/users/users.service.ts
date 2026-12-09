@@ -42,7 +42,10 @@ export class UsersService {
   }
 
   async setPasswordHash(id: string, passwordHash: string): Promise<void> {
-    await this.usersRepository.update(id, { passwordHash });
+    await this.usersRepository.update(id, {
+      passwordHash,
+      passwordChangedAt: new Date(),
+    });
   }
 
   findById(id: string): Promise<User | null> {

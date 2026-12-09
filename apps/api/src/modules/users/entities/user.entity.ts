@@ -21,6 +21,10 @@ export class User {
   @Column({ type: 'varchar', nullable: true })
   passwordHash: string | null;
 
+  // Set by a password reset; older tokens stop working (see isTokenStale).
+  @Column({ type: 'timestamptz', nullable: true })
+  passwordChangedAt: Date | null;
+
   // Null for accounts created via email/password only.
   @Column({ type: 'varchar', nullable: true, unique: true })
   githubId: string | null;
