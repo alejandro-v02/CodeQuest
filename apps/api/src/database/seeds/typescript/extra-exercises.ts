@@ -191,4 +191,44 @@ export const typescriptExtraExercises: Record<string, SeedExercise[]> = {
       ],
     },
   ],
+  'Funciones tipadas': [
+    {
+      type: 'quiz',
+      prompt: '¿Qué significa `void` en esta función?',
+      difficulty: 1,
+      payload: {
+        code: 'function saludar(nombre: string): void {\n  console.log("Hola " + nombre);\n}',
+        options: [
+          'Que no recibe parámetros',
+          'Que no devuelve ningún valor',
+          'Que devuelve un texto vacío',
+          'Que puede devolver cualquier cosa',
+        ],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Haz que `titulo` valga `"Dr."` cuando no se pasa ese argumento.',
+      difficulty: 2,
+      payload: {
+        template:
+          'function nombrar(nombre: string, titulo: string {{0}} "Dr."): string {\n  {{1}} titulo + " " + nombre;\n}',
+        blanks: ['=', 'return'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Escribe `maximo(numeros)`, que devuelve el mayor de una lista. Lee una línea con números separados por espacio e imprime el resultado.',
+      starterCode: `${ENTRADA}function maximo(numeros: number[]): number {\n  // TODO\n}\n\nconsole.log(maximo(lineas[0].split(' ').map(Number)));\n`,
+      solution: `${ENTRADA}function maximo(numeros: number[]): number {\n  let mayor: number = numeros[0];\n  for (const n of numeros) {\n    if (n > mayor) {\n      mayor = n;\n    }\n  }\n  return mayor;\n}\n\nconsole.log(maximo(lineas[0].split(' ').map(Number)));\n`,
+      difficulty: 2,
+      testCases: [
+        { input: '4 9 2', expectedOutput: '9', isHidden: false },
+        { input: '7', expectedOutput: '7', isHidden: false },
+        { input: '-5 -2 -8', expectedOutput: '-2', isHidden: true },
+      ],
+    },
+  ],
 };
