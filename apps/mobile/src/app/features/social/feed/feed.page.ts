@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonButton, IonContent, IonIcon, IonInput, IonSpinner, ViewWillEnter } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, IonInput, ViewWillEnter } from '@ionic/angular';
 import { AuthService } from '../../../core/services/auth.service';
 import { SocialService } from '../../../core/services/social.service';
 import type { PostDto, UserResult } from '../../../core/models/social.model';
@@ -14,6 +14,7 @@ import { SuggestedUsersComponent } from '../components/suggested-users/suggested
 import { NotificationsSheetComponent } from '../components/notifications-sheet/notifications-sheet.component';
 import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../../shared/components/button-loader/button-loader.component';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -26,7 +27,6 @@ const SEARCH_DEBOUNCE_MS = 300;
     IonContent,
     IonIcon,
     IonInput,
-    IonSpinner,
     LoadingBounceComponent,
     PageHeaderComponent,
     EmptyStateComponent,
@@ -36,6 +36,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     SuggestedUsersComponent,
     NotificationsSheetComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class FeedPage implements ViewWillEnter {

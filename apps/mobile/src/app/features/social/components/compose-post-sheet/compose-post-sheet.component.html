@@ -30,7 +30,7 @@
         (click)="publish()"
       >
         @if (isSending()) {
-          <ion-spinner name="dots"></ion-spinner>
+          <app-button-loader />
         } @else {
           {{ 'feed.publish' | translate }}
         }

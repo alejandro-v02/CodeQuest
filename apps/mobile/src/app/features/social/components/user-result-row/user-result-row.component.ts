@@ -1,14 +1,15 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonIcon, IonSpinner } from '@ionic/angular';
+import { IonIcon } from '@ionic/angular';
 import { SocialService } from '../../../../core/services/social.service';
 import type { UserResult } from '../../../../core/models/social.model';
+import { ButtonLoaderComponent } from '../../../../shared/components/button-loader/button-loader.component';
 
 @Component({
   selector: 'app-user-result-row',
   templateUrl: './user-result-row.component.html',
   styleUrls: ['./user-result-row.component.scss'],
-  imports: [IonIcon, IonSpinner],
+  imports: [IonIcon, ButtonLoaderComponent],
 })
 export class UserResultRowComponent {
   private readonly router = inject(Router);

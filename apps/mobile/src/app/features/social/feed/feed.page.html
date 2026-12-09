@@ -41,7 +41,7 @@
 
       @if (isSearching()) {
         <div class="search-state">
-          <ion-spinner name="dots"></ion-spinner>
+          <app-button-loader />
         </div>
       } @else if (searchQuery().trim().length === 0) {
         <p class="search-hint">{{ 'feed.searchHint' | translate }}</p>
@@ -94,7 +94,7 @@
       <div class="load-more">
         <ion-button fill="clear" [disabled]="isLoadingMore()" (click)="loadMore()">
           @if (isLoadingMore()) {
-            <ion-spinner name="dots"></ion-spinner>
+            <app-button-loader />
           } @else {
             {{ 'feed.loadMore' | translate }}
           }

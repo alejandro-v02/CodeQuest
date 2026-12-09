@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonButton, IonContent, IonIcon, IonModal, IonSpinner, IonTextarea } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, IonModal, IonTextarea } from '@ionic/angular';
 import { AuthService } from '../../../../core/services/auth.service';
 import { SocialService } from '../../../../core/services/social.service';
 import type { CommentDto } from '../../../../core/models/social.model';
@@ -8,6 +8,7 @@ import { LoadingBounceComponent } from '../../../../shared/components/loading-bo
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../../../shared/components/button-loader/button-loader.component';
 
 @Component({
   selector: 'app-comments-sheet',
@@ -19,11 +20,11 @@ import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
     IonContent,
     IonIcon,
     IonModal,
-    IonSpinner,
     IonTextarea,
     LoadingBounceComponent,
     EmptyStateComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class CommentsSheetComponent {

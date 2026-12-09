@@ -23,7 +23,7 @@
     (click)="toggleFollow($event)"
   >
     @if (isBusy()) {
-      <ion-spinner name="dots"></ion-spinner>
+      <app-button-loader />
     } @else {
       <ion-icon [name]="user().isFollowedByMe ? 'person-remove-outline' : 'person-add-outline'"></ion-icon>
     }

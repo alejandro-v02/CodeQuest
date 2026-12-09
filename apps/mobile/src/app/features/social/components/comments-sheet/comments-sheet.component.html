@@ -58,7 +58,7 @@
         ></ion-textarea>
         <ion-button fill="clear" [disabled]="!draft().trim() || isSending()" (click)="send()">
           @if (isSending()) {
-            <ion-spinner name="dots"></ion-spinner>
+            <app-button-loader />
           } @else {
             <ion-icon slot="icon-only" name="send"></ion-icon>
           }
