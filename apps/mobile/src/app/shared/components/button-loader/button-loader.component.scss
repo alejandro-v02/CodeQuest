@@ -1,0 +1,40 @@
+:host {
+  display: inline-flex;
+}
+
+svg {
+  width: 48px;
+  height: 20px;
+  overflow: visible;
+}
+
+path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: button-loader 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+
+@keyframes button-loader {
+  0%,
+  70%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  path {
+    animation: none;
+    opacity: 0.8;
+  }
+}

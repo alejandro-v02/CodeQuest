@@ -50,7 +50,7 @@
 
       <ion-button expand="block" type="submit" [disabled]="form.invalid || isSubmitting()">
         @if (isSubmitting()) {
-          <ion-spinner name="dots"></ion-spinner>
+          <app-button-loader />
         } @else {
           {{ 'auth.register.submit' | translate }}
         }

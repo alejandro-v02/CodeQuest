@@ -1,10 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { IonButton, IonContent, IonInput, IonInputPasswordToggle, IonSpinner } from '@ionic/angular';
+import { IonButton, IonContent, IonInput, IonInputPasswordToggle } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 const CODE_LENGTH = 6;
 // Match the server's rules: RegisterDto and the resend cooldown.
@@ -22,8 +23,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     IonInput,
     IonInputPasswordToggle,
     IonButton,
-    IonSpinner,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class ForgotPasswordPage {

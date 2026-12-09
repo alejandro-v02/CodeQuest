@@ -37,7 +37,7 @@
 
         <ion-button expand="block" [disabled]="!canSendCode() || isSubmitting()" (click)="sendCode()">
           @if (isSubmitting()) {
-            <ion-spinner name="dots"></ion-spinner>
+            <app-button-loader />
           } @else {
             {{ 'auth.instructor.sendCode' | translate }}
           }
@@ -64,7 +64,7 @@
 
         <ion-button expand="block" [disabled]="!canVerify() || isSubmitting()" (click)="verify()">
           @if (isSubmitting()) {
-            <ion-spinner name="dots"></ion-spinner>
+            <app-button-loader />
           } @else {
             {{ 'auth.instructor.verify' | translate }}
           }

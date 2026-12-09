@@ -2,11 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { IonContent, IonInput, IonInputPasswordToggle, IonButton, IonIcon, IonSpinner } from '@ionic/angular';
+import { IonContent, IonInput, IonInputPasswordToggle, IonButton, IonIcon } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { DeveloperCreditComponent } from '../../shared/components/developer-credit/developer-credit.component';
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 @Component({
   selector: 'app-login',
@@ -20,9 +21,9 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     IonInputPasswordToggle,
     IonButton,
     IonIcon,
-    IonSpinner,
     DeveloperCreditComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class LoginPage {
