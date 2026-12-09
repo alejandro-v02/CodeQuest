@@ -22,7 +22,7 @@ Para que puedas iniciar sesión, guardar tu avance, mostrar clasificaciones y la
 
 - **OpenAI:** cuando pides una explicación de un error, se envían el código del ejercicio y el mensaje de error para generar la respuesta. No se envían tu nombre ni tu correo. No escribas datos personales dentro del código.
 - **GitHub:** solo si eliges iniciar sesión con GitHub.
-- **Correo:** el proveedor de envío recibe tu dirección para entregar el código de acceso de instructor.
+- **Correo:** el proveedor de envío recibe tu dirección para entregar los códigos de acceso de instructor y de recuperación de contraseña.
 
 ## Qué ven otras personas
 

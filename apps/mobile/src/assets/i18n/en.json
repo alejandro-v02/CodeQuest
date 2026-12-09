@@ -438,7 +438,7 @@
   "privacy.useTitle": "What we use it for",
   "privacy.useBody": "To sign you in, save your progress, show rankings and the community, prevent abuse and improve the content. We do not sell your data or show ads.",
   "privacy.shareTitle": "Who we share it with",
-  "privacy.shareBody": "When you ask to have an error explained, the exercise code and the error message are sent to OpenAI, without your name or email: do not write personal data inside your code. GitHub is involved only if you sign in with GitHub, and the email provider receives your address to deliver the instructor code.",
+  "privacy.shareBody": "When you ask to have an error explained, the exercise code and the error message are sent to OpenAI, without your name or email: do not write personal data inside your code. GitHub is involved only if you sign in with GitHub, and the email provider receives your address to deliver instructor and password reset codes.",
   "privacy.visibleTitle": "What others can see",
   "privacy.visibleBody": "Your display name, icon, XP and posts. The instructor of a class sees its members’ progress. Your email is never shown to other users.",
   "privacy.keepTitle": "How long we keep it",

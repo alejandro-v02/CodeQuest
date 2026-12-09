@@ -245,3 +245,13 @@
     text-decoration: none;
   }
 }
+
+.forgot-link {
+  display: block;
+  margin: -4px 2px 8px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ion-color-secondary);
+  text-decoration: none;
+}

@@ -438,7 +438,7 @@
   "privacy.useTitle": "Para qué los usamos",
   "privacy.useBody": "Para iniciar sesión, guardar tu avance, mostrar clasificaciones y la comunidad, evitar abusos y mejorar los contenidos. No vendemos tus datos ni mostramos publicidad.",
   "privacy.shareTitle": "Con quién se comparten",
-  "privacy.shareBody": "Cuando pides explicar un error, el código del ejercicio y el mensaje de error se envían a OpenAI, sin tu nombre ni tu correo: no escribas datos personales dentro del código. GitHub interviene solo si inicias sesión con GitHub, y el proveedor de correo recibe tu dirección para enviar el código de instructor.",
+  "privacy.shareBody": "Cuando pides explicar un error, el código del ejercicio y el mensaje de error se envían a OpenAI, sin tu nombre ni tu correo: no escribas datos personales dentro del código. GitHub interviene solo si inicias sesión con GitHub, y el proveedor de correo recibe tu dirección para enviar los códigos de instructor y de recuperación de contraseña.",
   "privacy.visibleTitle": "Qué ven otras personas",
   "privacy.visibleBody": "Tu nombre visible, ícono, XP y publicaciones. El instructor de una ficha ve el progreso de sus integrantes. Tu correo no se muestra a otros usuarios.",
   "privacy.keepTitle": "Cuánto tiempo los conservamos",

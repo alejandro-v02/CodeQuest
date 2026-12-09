@@ -33,6 +33,8 @@
         [disabled]="isSubmitting()"
       ></ion-input>
 
+      <a class="forgot-link" routerLink="/auth/forgot-password">{{ 'auth.forgot.link' | translate }}</a>
+
       @if (errorMessage(); as message) {
         <p class="error-message">{{ message }}</p>
       }
