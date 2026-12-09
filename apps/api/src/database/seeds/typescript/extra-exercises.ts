@@ -141,4 +141,54 @@ export const typescriptExtraExercises: Record<string, SeedExercise[]> = {
       ],
     },
   ],
+  Bucles: [
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'for (let i = 1; i <= 5; i++) {\n  if (i === 3) {\n    continue;\n  }\n  if (i === 5) {\n    break;\n  }\n  console.log(i);\n}',
+        options: ['1 2 4', '1 2 3 4', '1 2 4 5', '1 2'],
+        correctIndex: 0,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Completa el bucle que recorre los valores de la lista.',
+      difficulty: 1,
+      payload: {
+        template:
+          'const frutas: string[] = ["pera", "uva"];\nfor (const fruta {{0}} frutas) {\n  console.log(fruta);\n}',
+        blanks: ['of'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee un número N e imprime su tabla de multiplicar del 1 al 5, una línea por resultado con la forma `N x i = resultado`.',
+      starterCode: `${ENTRADA}const n: number = Number(lineas[0]);\n`,
+      solution: `${ENTRADA}const n: number = Number(lineas[0]);\nfor (let i = 1; i <= 5; i++) {\n  console.log(\`\${n} x \${i} = \${n * i}\`);\n}\n`,
+      difficulty: 2,
+      testCases: [
+        {
+          input: '3',
+          expectedOutput:
+            '3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15',
+          isHidden: false,
+        },
+        {
+          input: '10',
+          expectedOutput:
+            '10 x 1 = 10\n10 x 2 = 20\n10 x 3 = 30\n10 x 4 = 40\n10 x 5 = 50',
+          isHidden: false,
+        },
+        {
+          input: '0',
+          expectedOutput:
+            '0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0',
+          isHidden: true,
+        },
+      ],
+    },
+  ],
 };
