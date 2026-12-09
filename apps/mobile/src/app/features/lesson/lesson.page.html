@@ -30,7 +30,7 @@
       (click)="complete()"
     >
       @if (isCompleting()) {
-        <ion-spinner name="dots"></ion-spinner>
+        <app-button-loader />
       } @else if (current.status === 'completed') {
         {{ 'lesson.completed' | translate }}
       } @else {

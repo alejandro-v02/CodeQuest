@@ -8,7 +8,6 @@ import {
   IonIcon,
   IonInput,
   IonModal,
-  IonSpinner,
   IonTextarea,
   ViewWillEnter,
 } from '@ionic/angular';
@@ -23,6 +22,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header/page-he
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { SettingsSheetComponent } from './settings-sheet/settings-sheet.component';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 const MIN_USERNAME_LENGTH = 6;
 
@@ -37,12 +37,12 @@ const MIN_USERNAME_LENGTH = 6;
     IonIcon,
     IonInput,
     IonModal,
-    IonSpinner,
     IonTextarea,
     LanguageBadgeComponent,
     PageHeaderComponent,
     SettingsSheetComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class ProfilePage implements ViewWillEnter {

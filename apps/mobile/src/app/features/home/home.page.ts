@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonContent, IonButton, IonIcon, IonModal, IonSpinner, ViewWillEnter } from '@ionic/angular';
+import { IonContent, IonButton, IonIcon, IonModal, ViewWillEnter } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { CoursesService } from '../../core/services/courses.service';
 import type { LessonSummary, ModuleSummary, PathOverview } from '../../core/models/course.model';
@@ -15,6 +15,7 @@ import { LanguageBadgeComponent } from '../../shared/components/language-badge/l
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 // The curriculum (course titles, descriptions, module/lesson titles) is
 // seeded in Spanish in the backend database — it's content, not UI chrome,
@@ -53,12 +54,12 @@ const MODULE_TITLE_KEYS: Record<string, string> = {
     IonButton,
     IonIcon,
     IonModal,
-    IonSpinner,
     LoadingBounceComponent,
     PageHeaderComponent,
     LanguageBadgeComponent,
     EmptyStateComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class HomePage implements ViewWillEnter {

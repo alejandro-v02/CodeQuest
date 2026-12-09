@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonButton, IonContent, IonIcon, IonSpinner, ViewWillEnter } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, ViewWillEnter } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { GroupsService } from '../../core/services/groups.service';
 import { I18nService } from '../../core/services/i18n.service';
@@ -11,6 +11,7 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
 import { LoadingBounceComponent } from '../../shared/components/loading-bounce/loading-bounce.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 const NAME_MIN = 3;
 const NAME_MAX = 60;
@@ -25,11 +26,11 @@ const CODE_MAX = 8;
     IonButton,
     IonContent,
     IonIcon,
-    IonSpinner,
     EmptyStateComponent,
     LoadingBounceComponent,
     PageHeaderComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class GroupsPage implements OnInit, ViewWillEnter {

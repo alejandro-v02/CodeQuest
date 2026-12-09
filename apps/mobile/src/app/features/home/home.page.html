@@ -57,7 +57,7 @@
         (click)="savePreferences()"
       >
         @if (isSavingPreferences()) {
-          <ion-spinner name="dots"></ion-spinner>
+          <app-button-loader />
         } @else {
           {{ 'profile.saveChanges' | translate }}
         }

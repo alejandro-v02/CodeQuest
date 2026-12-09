@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonIcon, IonButton, IonContent, IonSpinner, ViewWillEnter } from '@ionic/angular';
+import { IonIcon, IonButton, IonContent, ViewWillEnter } from '@ionic/angular';
 import { CoursesService } from '../../core/services/courses.service';
 import { ExercisesService } from '../../core/services/exercises.service';
 import { MarkdownService } from '../../core/services/markdown.service';
@@ -10,6 +10,7 @@ import { LoadingBounceComponent } from '../../shared/components/loading-bounce/l
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 @Component({
   selector: 'app-lesson',
@@ -19,10 +20,10 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     IonIcon,
     IonButton,
     IonContent,
-    IonSpinner,
     LoadingBounceComponent,
     PageHeaderComponent,
     TranslatePipe,
+    ButtonLoaderComponent,
   ],
 })
 export class LessonPage implements ViewWillEnter {

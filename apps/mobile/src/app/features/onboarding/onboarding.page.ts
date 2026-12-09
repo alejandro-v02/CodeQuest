@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonContent, IonButton, IonSpinner } from '@ionic/angular';
+import { IonContent, IonButton } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
 import {
   DAILY_GOAL_OPTIONS,
@@ -9,12 +9,13 @@ import {
 } from '../../core/models/user.model';
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { ButtonLoaderComponent } from '../../shared/components/button-loader/button-loader.component';
 
 @Component({
   selector: 'app-onboarding',
   templateUrl: './onboarding.page.html',
   styleUrls: ['./onboarding.page.scss'],
-  imports: [IonContent, IonButton, IonSpinner, TranslatePipe],
+  imports: [IonContent, IonButton, TranslatePipe, ButtonLoaderComponent],
 })
 export class OnboardingPage {
   private readonly authService = inject(AuthService);

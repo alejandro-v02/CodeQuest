@@ -32,7 +32,7 @@
           />
           <ion-button [disabled]="isJoining() || joinCode().length < 4" (click)="join()">
             @if (isJoining()) {
-              <ion-spinner name="dots"></ion-spinner>
+              <app-button-loader />
             } @else {
               {{ 'groups.joinButton' | translate }}
             }
@@ -99,7 +99,7 @@
             />
             <ion-button [disabled]="isCreating() || newName().trim().length < 3" (click)="create()">
               @if (isCreating()) {
-                <ion-spinner name="dots"></ion-spinner>
+                <app-button-loader />
               } @else {
                 {{ 'groups.createButton' | translate }}
               }

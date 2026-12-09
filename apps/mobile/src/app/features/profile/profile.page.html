@@ -97,7 +97,7 @@
 
       <ion-button expand="block" class="save-button" [disabled]="isSavingProfile()" (click)="saveProfile()">
         @if (isSavingProfile()) {
-          <ion-spinner name="dots"></ion-spinner>
+          <app-button-loader />
         } @else {
           {{ 'profile.saveChanges' | translate }}
         }
