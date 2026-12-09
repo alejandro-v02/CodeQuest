@@ -231,4 +231,47 @@ export const typescriptExtraExercises: Record<string, SeedExercise[]> = {
       ],
     },
   ],
+  'Interfaces y objetos': [
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'interface Caja {\n  peso: number;\n}\nconst a: Caja = { peso: 2 };\nconst b: Caja = a;\nb.peso = 5;\nconsole.log(a.peso);',
+        options: ['2', '5', 'undefined', 'Error de compilación'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Haz que la interfaz `Admin` incluya todo lo de `Usuario`.',
+      difficulty: 2,
+      payload: {
+        template:
+          'interface Usuario {\n  nombre: string;\n}\ninterface Admin {{0}} Usuario {\n  nivel: number;\n}',
+        blanks: ['extends'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee dos líneas como `titulo paginas`. Crea dos objetos `Libro` e imprime el título del que tiene más páginas.',
+      starterCode: `${ENTRADA}interface Libro {\n  titulo: string;\n  paginas: number;\n}\n\nfunction leerLibro(linea: string): Libro {\n  // TODO\n}\n`,
+      solution: `${ENTRADA}interface Libro {\n  titulo: string;\n  paginas: number;\n}\n\nfunction leerLibro(linea: string): Libro {\n  const partes: string[] = linea.split(' ');\n  return { titulo: partes[0], paginas: Number(partes[1]) };\n}\n\nconst a: Libro = leerLibro(lineas[0]);\nconst b: Libro = leerLibro(lineas[1]);\nconsole.log(a.paginas >= b.paginas ? a.titulo : b.titulo);\n`,
+      difficulty: 2,
+      testCases: [
+        {
+          input: 'Rayuela 600\nPedroParamo 130',
+          expectedOutput: 'Rayuela',
+          isHidden: false,
+        },
+        {
+          input: 'Aura 60\nIlona 120',
+          expectedOutput: 'Ilona',
+          isHidden: false,
+        },
+        { input: 'Uno 10\nDos 10', expectedOutput: 'Uno', isHidden: true },
+      ],
+    },
+  ],
 };
