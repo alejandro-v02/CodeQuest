@@ -14,10 +14,33 @@ export class MailService {
 
   constructor(private readonly configService: ConfigService<AppConfig, true>) {}
 
-  async sendInstructorCode(
+  sendInstructorCode(
     to: string,
     code: string,
     minutesValid: number,
+  ): Promise<void> {
+    return this.sendCode(to, code, minutesValid, {
+      subject: 'Tu código para entrar a CodeQuest',
+      intro: 'Tu código de verificación de CodeQuest es',
+    });
+  }
+
+  sendPasswordResetCode(
+    to: string,
+    code: string,
+    minutesValid: number,
+  ): Promise<void> {
+    return this.sendCode(to, code, minutesValid, {
+      subject: 'Cambia tu contraseña de CodeQuest',
+      intro: 'Tu código para crear una contraseña nueva es',
+    });
+  }
+
+  private async sendCode(
+    to: string,
+    code: string,
+    minutesValid: number,
+    copy: { subject: string; intro: string },
   ): Promise<void> {
     const mail = this.configService.get('mail', { infer: true });
 
@@ -27,9 +50,7 @@ export class MailService {
       if (
         this.configService.get('nodeEnv', { infer: true }) === 'development'
       ) {
-        this.logger.warn(
-          `[DEV] SMTP not configured. Sign-in code for ${to}: ${code}`,
-        );
+        this.logger.warn(`[DEV] SMTP not configured. Code for ${to}: ${code}`);
         return;
       }
       throw new ServiceUnavailableException(
@@ -48,19 +69,17 @@ export class MailService {
       await this.transporter.sendMail({
         from: mail.from,
         to,
-        subject: 'Tu código para entrar a CodeQuest',
+        subject: copy.subject,
         text:
-          `Tu código de verificación de CodeQuest es: ${code}\n\n` +
+          `${copy.intro}: ${code}\n\n` +
           `Vence en ${minutesValid} minutos. Si no lo pediste, ignora este correo.`,
         html:
-          `<p>Tu código de verificación de CodeQuest es:</p>` +
+          `<p>${copy.intro}:</p>` +
           `<p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p>` +
           `<p>Vence en ${minutesValid} minutos. Si no lo pediste, ignora este correo.</p>`,
       });
     } catch (error) {
-      this.logger.error(
-        `Could not send the sign-in code to ${to}: ${String(error)}`,
-      );
+      this.logger.error(`Could not send a code to ${to}: ${String(error)}`);
       throw new ServiceUnavailableException(
         'No se pudo enviar el correo. Inténtalo de nuevo en unos minutos.',
       );
