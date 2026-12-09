@@ -450,5 +450,16 @@
 
   "auth.register.privacyNotice": "Al crear tu cuenta aceptas la",
   "auth.register.privacyLink": "Política de privacidad",
-  "profile.privacyPolicy": "Política de privacidad"
+  "profile.privacyPolicy": "Política de privacidad",
+
+  "auth.forgot.link": "¿Olvidaste tu contraseña?",
+  "auth.forgot.heading": "Recupera tu cuenta",
+  "auth.forgot.subtitle": "Escribe tu correo y te enviaremos un código para crear una contraseña nueva.",
+  "auth.forgot.sendCode": "Enviar código",
+  "auth.forgot.codeSubtitle": "Si hay una cuenta con {email}, le llegará un código de 6 dígitos.",
+  "auth.forgot.passwordLabel": "Contraseña nueva",
+  "auth.forgot.submit": "Cambiar contraseña",
+  "auth.forgot.invalidCode": "Código inválido o vencido.",
+  "auth.forgot.tooMany": "Espera un momento antes de volver a intentarlo.",
+  "auth.forgot.failed": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo."
 }

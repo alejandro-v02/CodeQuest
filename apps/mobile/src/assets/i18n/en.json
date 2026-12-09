@@ -450,5 +450,16 @@
 
   "auth.register.privacyNotice": "By creating your account you accept the",
   "auth.register.privacyLink": "Privacy policy",
-  "profile.privacyPolicy": "Privacy policy"
+  "profile.privacyPolicy": "Privacy policy",
+
+  "auth.forgot.link": "Forgot your password?",
+  "auth.forgot.heading": "Recover your account",
+  "auth.forgot.subtitle": "Type your email and we will send you a code to create a new password.",
+  "auth.forgot.sendCode": "Send code",
+  "auth.forgot.codeSubtitle": "If there is an account for {email}, it will receive a 6-digit code.",
+  "auth.forgot.passwordLabel": "New password",
+  "auth.forgot.submit": "Change password",
+  "auth.forgot.invalidCode": "Invalid or expired code.",
+  "auth.forgot.tooMany": "Wait a moment before trying again.",
+  "auth.forgot.failed": "That did not work. Check your connection and try again."
 }

@@ -91,6 +91,19 @@ export class AuthService {
     await this.applyAuthResult(result);
   }
 
+  // Answers the same whether or not the account exists.
+  async requestPasswordReset(email: string): Promise<void> {
+    await firstValueFrom(
+      this.http.post<void>(`${environment.apiUrl}/auth/password/forgot`, { email }),
+    );
+  }
+
+  async resetPassword(email: string, code: string, password: string): Promise<void> {
+    await firstValueFrom(
+      this.http.post<void>(`${environment.apiUrl}/auth/password/reset`, { email, code, password }),
+    );
+  }
+
   // Backs both onboarding (first-time setup) and the settings modal (editing
   // preferences afterward) — same endpoint, same shape, just called from
   // two different screens.
