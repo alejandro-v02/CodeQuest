@@ -40,7 +40,9 @@
         [placeholder]="'auth.register.passwordPlaceholder' | translate"
         fill="outline"
         [disabled]="isSubmitting()"
-      ></ion-input>
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
 
       @if (errorMessage(); as message) {
         <p class="error-message">{{ message }}</p>

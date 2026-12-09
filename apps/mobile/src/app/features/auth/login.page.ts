@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { IonContent, IonInput, IonButton, IonIcon, IonSpinner } from '@ionic/angular';
+import { IonContent, IonInput, IonInputPasswordToggle, IonButton, IonIcon, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { DeveloperCreditComponent } from '../../shared/components/developer-credit/developer-credit.component';
 import { I18nService } from '../../core/services/i18n.service';
@@ -17,6 +17,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     RouterLink,
     IonContent,
     IonInput,
+    IonInputPasswordToggle,
     IonButton,
     IonIcon,
     IonSpinner,

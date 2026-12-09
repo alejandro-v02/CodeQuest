@@ -31,7 +31,9 @@
         placeholder="••••••••"
         fill="outline"
         [disabled]="isSubmitting()"
-      ></ion-input>
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
 
       <a class="forgot-link" routerLink="/auth/forgot-password">{{ 'auth.forgot.link' | translate }}</a>
 
