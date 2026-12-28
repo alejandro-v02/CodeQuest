@@ -7,9 +7,9 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { AppConfig } from '../../../config/configuration';
 import type { PublicUser } from '../../users/users.mapper';
+import { isAdminEmail } from '../admin-emails';
 
-// There is no admin role in the data model: admins are the emails listed in
-// the ADMIN_EMAILS env var. Always used after JwtAccessGuard, which puts the
+// Admins are the emails listed in ADMIN_EMAILS (see isAdminEmail). Always used after JwtAccessGuard, which puts the
 // user on the request; with no emails configured nobody gets through.
 @Injectable()
 export class AdminGuard implements CanActivate {
@@ -17,12 +17,12 @@ export class AdminGuard implements CanActivate {
 
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<{ user?: PublicUser }>();
-    const email = request.user?.email?.toLowerCase();
+    const email = request.user?.email;
     const adminEmails = this.configService.get('adminEmails', {
       infer: true,
     });
 
-    if (!email || !adminEmails.includes(email)) {
+    if (!isAdminEmail(email, adminEmails)) {
       throw new ForbiddenException('Solo administradores.');
     }
     return true;
