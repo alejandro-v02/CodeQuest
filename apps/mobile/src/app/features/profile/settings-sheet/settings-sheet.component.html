@@ -62,6 +62,8 @@
         </button>
       </div>
 
+      <app-change-password (expanded)="expandSheet()"></app-change-password>
+
       <ion-button expand="block" fill="outline" color="danger" class="logout-button" (click)="logout()">
         <ion-icon slot="start" name="log-out-outline"></ion-icon>
         {{ 'profile.logoutButton' | translate }}

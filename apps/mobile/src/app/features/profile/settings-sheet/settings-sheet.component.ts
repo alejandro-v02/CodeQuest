@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { I18nService, type AppLanguage } from '../../../core/services/i18n.service';
 import { NotificationsService } from '../../../core/services/notifications.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { ChangePasswordComponent } from './change-password/change-password.component';
 import { DeleteAccountComponent } from './delete-account/delete-account.component';
 
 // Bottom sheet opened from the gear in the Profile header: app preferences
@@ -21,6 +22,7 @@ import { DeleteAccountComponent } from './delete-account/delete-account.componen
     IonModal,
     IonToggle,
     TranslatePipe,
+    ChangePasswordComponent,
     DeleteAccountComponent,
   ],
 })
