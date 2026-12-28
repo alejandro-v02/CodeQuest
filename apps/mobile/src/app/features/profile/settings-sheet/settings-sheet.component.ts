@@ -1,6 +1,7 @@
 import { Component, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonModal, IonToggle } from '@ionic/angular';
+import { AdminService } from '../../../core/services/admin.service';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { I18nService, type AppLanguage } from '../../../core/services/i18n.service';
@@ -30,6 +31,7 @@ export class SettingsSheetComponent {
   private readonly authService = inject(AuthService);
   private readonly notificationsService = inject(NotificationsService);
   private readonly analytics = inject(AnalyticsService);
+  private readonly adminService = inject(AdminService);
   private readonly router = inject(Router);
   readonly i18n = inject(I18nService);
 
@@ -37,6 +39,7 @@ export class SettingsSheetComponent {
   readonly closed = output<void>();
 
   readonly reminderEnabled = signal(false);
+  readonly isAdmin = signal(false);
   readonly errorMessage = signal<string | null>(null);
 
   private readonly modal = viewChild.required(IonModal);
@@ -47,6 +50,7 @@ export class SettingsSheetComponent {
     effect(() => {
       if (this.isOpen()) {
         void this.loadReminder();
+        void this.loadAdminStatus();
       }
     });
   }
@@ -57,6 +61,15 @@ export class SettingsSheetComponent {
       this.reminderEnabled.set(await this.notificationsService.isReminderEnabled());
     } catch {
       this.errorMessage.set(this.i18n.t('profile.errors.reminderLoadFailed'));
+    }
+  }
+
+  private async loadAdminStatus(): Promise<void> {
+    try {
+      this.isAdmin.set(await this.adminService.isAdmin());
+    } catch {
+      // No connection: the entry just stays hidden.
+      this.isAdmin.set(false);
     }
   }
 

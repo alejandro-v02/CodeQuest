@@ -9,6 +9,14 @@ import type { AnalyticsSummary } from '../models/analytics.model';
 export class AdminService {
   private readonly http = inject(HttpClient);
 
+  // Only decides whether to show the admin entry; the server still enforces it.
+  async isAdmin(): Promise<boolean> {
+    const { isAdmin } = await firstValueFrom(
+      this.http.get<{ isAdmin: boolean }>(`${environment.apiUrl}/users/me/admin`),
+    );
+    return isAdmin;
+  }
+
   getStats(): Promise<AdminExerciseStat[]> {
     return firstValueFrom(
       this.http.get<AdminExerciseStat[]>(`${environment.apiUrl}/exercises/admin/stats`),
