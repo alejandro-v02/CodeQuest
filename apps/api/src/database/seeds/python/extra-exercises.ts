@@ -47,6 +47,38 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
           'Al hacer `a = b` se pierde el valor original de `a`; después `b = a` copia el mismo valor. Hace falta una variable temporal (o `a, b = b, a`).',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 1,
+      payload: {
+        code: 'a = 5\nb = a\na = 8\nprint(a, b)',
+        options: ['8 8', '5 8', '8 5', '5 5'],
+        correctIndex: 2,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Usa el operador de división entera para que se imprima 3.',
+      difficulty: 1,
+      payload: {
+        template: 'x = 10\ny = 3\nprint(x {{0}} y)',
+        blanks: ['//'],
+      },
+    },
+    {
+      type: 'code',
+      prompt: 'Lee tres números enteros (uno por línea) e imprime su producto.',
+      starterCode: 'a = int(input())\nb = int(input())\nc = int(input())\n',
+      solution:
+        'a = int(input())\nb = int(input())\nc = int(input())\nprint(a * b * c)\n',
+      difficulty: 1,
+      testCases: [
+        { input: '2\n3\n4', expectedOutput: '24', isHidden: false },
+        { input: '5\n0\n9', expectedOutput: '0', isHidden: false },
+        { input: '-2\n3\n4', expectedOutput: '-24', isHidden: true },
+      ],
+    },
   ],
   'Tipos de datos básicos': [
     {
