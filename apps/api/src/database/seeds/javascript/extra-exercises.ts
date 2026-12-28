@@ -144,6 +144,46 @@ export const javascriptExtraExercises: Record<string, SeedExercise[]> = {
         },
       ],
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 1,
+      payload: {
+        code: 'console.log(typeof "5", typeof 5, typeof true);',
+        options: [
+          'string number boolean',
+          'number number boolean',
+          'string string boolean',
+          'string number string',
+        ],
+        correctIndex: 0,
+      },
+    },
+    {
+      type: 'fill',
+      prompt:
+        'Convierte el texto con la función `Number` para que la suma dé 20.',
+      difficulty: 1,
+      payload: {
+        template: 'const texto = "12";\nconsole.log({{0}}(texto) + 8);',
+        blanks: ['Number'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee dos números enteros (uno por línea). Imprime el cociente entero y el resto de dividir el primero entre el segundo, separados por un espacio.',
+      starterCode: `${LINEAS}const a = Number(lineas[0]);\nconst b = Number(lineas[1]);\n`,
+      solution:
+        LINEAS +
+        'const a = Number(lineas[0]);\nconst b = Number(lineas[1]);\nconsole.log(Math.trunc(a / b), a % b);\n',
+      difficulty: 2,
+      testCases: [
+        { input: '17\n5', expectedOutput: '3 2', isHidden: false },
+        { input: '10\n2', expectedOutput: '5 0', isHidden: false },
+        { input: '7\n10', expectedOutput: '0 7', isHidden: true },
+      ],
+    },
   ],
   Condicionales: [
     {
