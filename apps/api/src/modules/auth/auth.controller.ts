@@ -16,6 +16,8 @@ import type { AppConfig } from '../../config/configuration';
 import { AuthService } from './auth.service';
 import type { AuthResult } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
+import { ChangePasswordDto } from './dto/change-password.dto';
+import { JwtAccessGuard } from './guards/jwt-access.guard';
 import { LoginDto } from './dto/login.dto';
 import { JwtRefreshGuard } from './guards/jwt-refresh.guard';
 import { GithubAuthGuard } from './guards/github.guard';
@@ -44,6 +46,21 @@ export class AuthController {
   @Post('login')
   login(@Body() dto: LoginDto): Promise<AuthResult> {
     return this.authService.login(dto);
+  }
+
+  @Throttle(AUTH_THROTTLE)
+  @UseGuards(JwtAccessGuard)
+  @HttpCode(HttpStatus.OK)
+  @Post('password/change')
+  changePassword(
+    @CurrentUser() user: PublicUser,
+    @Body() dto: ChangePasswordDto,
+  ): Promise<AuthResult> {
+    return this.authService.changePassword(
+      user.id,
+      dto.currentPassword,
+      dto.newPassword,
+    );
   }
 
   @Throttle(AUTH_THROTTLE)

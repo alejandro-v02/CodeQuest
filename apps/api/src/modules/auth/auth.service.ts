@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -107,6 +108,45 @@ export class AuthService {
       created.id,
       created.email,
       toPublicUser(created),
+    );
+  }
+
+  // Accounts created with GitHub or the instructor code have no password:
+  // they set one through the emailed reset code instead.
+  async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<AuthResult> {
+    const user = await this.usersService.findById(userId);
+    if (!user?.passwordHash) {
+      throw new BadRequestException(
+        'Esta cuenta no tiene contraseña. Usa «Olvidé mi contraseña» para crear una.',
+      );
+    }
+    if (!(await argon2.verify(user.passwordHash, currentPassword))) {
+      throw new UnauthorizedException('La contraseña actual no es correcta.');
+    }
+    if (currentPassword === newPassword) {
+      throw new BadRequestException(
+        'La contraseña nueva debe ser distinta de la actual.',
+      );
+    }
+
+    await this.usersService.setPasswordHash(
+      userId,
+      await argon2.hash(newPassword),
+    );
+    // Changing it closes every older session, this one included, so hand
+    // back a fresh pair instead of logging the user out.
+    const updated = await this.usersService.findById(userId);
+    if (!updated) {
+      throw new UnauthorizedException('User no longer exists');
+    }
+    return this.buildAuthResult(
+      updated.id,
+      updated.email,
+      toPublicUser(updated),
     );
   }
 
