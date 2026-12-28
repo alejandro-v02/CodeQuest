@@ -418,6 +418,41 @@ export const javascriptExtraExercises: Record<string, SeedExercise[]> = {
           'Los índices válidos van de 0 a 2. `colores[3]` es `undefined` y llamar `.toUpperCase()` sobre `undefined` lanza TypeError; el último elemento es `colores[colores.length - 1]`.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'const a = [3, 1, 2];\na.push(4);\na.pop();\na.shift();\nconsole.log(a.join("-"));',
+        options: ['3-1-2', '1-2', '1-2-4', '2-4'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Duplica cada número con `map` y muestra cuántos hay.',
+      difficulty: 1,
+      payload: {
+        template:
+          'const nums = [1, 2, 3, 4];\nconst dobles = nums.{{0}}((n) => n * 2);\nconsole.log(dobles.{{1}});',
+        blanks: ['map', 'length'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee una línea de enteros separados por espacios e imprime el mayor y el menor, separados por un espacio.',
+      starterCode: `${LINEAS}const nums = lineas[0].split(' ').map(Number);\n`,
+      solution:
+        LINEAS +
+        'const nums = lineas[0].split(" ").map(Number);\nconsole.log(Math.max(...nums), Math.min(...nums));\n',
+      difficulty: 2,
+      testCases: [
+        { input: '4 9 2', expectedOutput: '9 2', isHidden: false },
+        { input: '7', expectedOutput: '7 7', isHidden: false },
+        { input: '-5 -2 -8', expectedOutput: '-2 -8', isHidden: true },
+      ],
+    },
   ],
   Objetos: [
     {
