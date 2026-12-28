@@ -104,6 +104,18 @@ export class AuthService {
     );
   }
 
+  // Closes every older session on the server, so it answers with a fresh pair
+  // of tokens and this device keeps its own.
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    const result = await firstValueFrom(
+      this.http.post<AuthResult>(`${environment.apiUrl}/auth/password/change`, {
+        currentPassword,
+        newPassword,
+      }),
+    );
+    await this.applyAuthResult(result);
+  }
+
   // Backs both onboarding (first-time setup) and the settings modal (editing
   // preferences afterward) — same endpoint, same shape, just called from
   // two different screens.

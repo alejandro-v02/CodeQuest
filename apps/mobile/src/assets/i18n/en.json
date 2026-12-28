@@ -461,5 +461,19 @@
   "auth.forgot.submit": "Change password",
   "auth.forgot.invalidCode": "Invalid or expired code.",
   "auth.forgot.tooMany": "Wait a moment before trying again.",
-  "auth.forgot.failed": "That did not work. Check your connection and try again."
+  "auth.forgot.failed": "That did not work. Check your connection and try again.",
+
+  "profile.changePassword.button": "Change password",
+  "profile.changePassword.currentLabel": "Current password",
+  "profile.changePassword.newLabel": "New password",
+  "profile.changePassword.hint": "At least 8 characters. Your other devices will be signed out.",
+  "profile.changePassword.submit": "Save password",
+  "profile.changePassword.saving": "Saving…",
+  "profile.changePassword.cancel": "Cancel",
+  "profile.changePassword.success": "Password updated.",
+  "profile.changePassword.wrongCurrent": "The current password is not correct.",
+  "profile.changePassword.sameAsCurrent": "The new password must be different from the current one.",
+  "profile.changePassword.noPassword": "This account has no password. Sign out and use “Forgot your password?” to create one.",
+  "profile.changePassword.tooMany": "Too many attempts. Wait a minute.",
+  "profile.changePassword.failed": "The password could not be changed. Check your connection."
 }

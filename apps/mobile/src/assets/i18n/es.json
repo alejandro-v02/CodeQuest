@@ -461,5 +461,19 @@
   "auth.forgot.submit": "Cambiar contraseña",
   "auth.forgot.invalidCode": "Código inválido o vencido.",
   "auth.forgot.tooMany": "Espera un momento antes de volver a intentarlo.",
-  "auth.forgot.failed": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo."
+  "auth.forgot.failed": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo.",
+
+  "profile.changePassword.button": "Cambiar contraseña",
+  "profile.changePassword.currentLabel": "Contraseña actual",
+  "profile.changePassword.newLabel": "Contraseña nueva",
+  "profile.changePassword.hint": "Mínimo 8 caracteres. Se cerrará tu sesión en los demás dispositivos.",
+  "profile.changePassword.submit": "Guardar contraseña",
+  "profile.changePassword.saving": "Guardando…",
+  "profile.changePassword.cancel": "Cancelar",
+  "profile.changePassword.success": "Contraseña actualizada.",
+  "profile.changePassword.wrongCurrent": "La contraseña actual no es correcta.",
+  "profile.changePassword.sameAsCurrent": "La contraseña nueva debe ser distinta de la actual.",
+  "profile.changePassword.noPassword": "Esta cuenta no tiene contraseña. Cierra sesión y usa «¿Olvidaste tu contraseña?» para crear una.",
+  "profile.changePassword.tooMany": "Demasiados intentos. Espera un minuto.",
+  "profile.changePassword.failed": "No se pudo cambiar la contraseña. Revisa tu conexión."
 }
