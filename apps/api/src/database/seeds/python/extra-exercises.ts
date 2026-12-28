@@ -406,5 +406,47 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
           'Las claves distinguen mayúsculas: `"Edad"` no existe (la clave es `"edad"`), así que se lanza un `KeyError`.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'precios = {"pan": 800, "leche": 2500}\nprecios["pan"] = 900\nprecios["queso"] = 4000\nprint(len(precios), precios["pan"])',
+        options: ['2 800', '3 900', '3 800', '2 900'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Recorre el diccionario mostrando cada nombre y su edad.',
+      difficulty: 1,
+      payload: {
+        template:
+          'edades = {"Ana": 20, "Luis": 31}\nfor nombre, edad {{0}} edades.{{1}}():\n    print(nombre, edad)',
+        blanks: ['in', 'items'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'La primera línea es `N`; las `N` siguientes tienen `producto precio`. Imprime el total de los precios. Si un producto se repite, vale su último precio.',
+      starterCode: 'n = int(input())\nprecios = {}\n',
+      solution:
+        'n = int(input())\nprecios = {}\nfor _ in range(n):\n    producto, precio = input().split()\n    precios[producto] = int(precio)\nprint(sum(precios.values()))\n',
+      difficulty: 2,
+      testCases: [
+        {
+          input: '2\npan 800\nleche 2500',
+          expectedOutput: '3300',
+          isHidden: false,
+        },
+        { input: '1\nsal 300', expectedOutput: '300', isHidden: false },
+        {
+          input: '3\npan 800\npan 900\nleche 100',
+          expectedOutput: '1000',
+          isHidden: true,
+        },
+      ],
+    },
   ],
 };
