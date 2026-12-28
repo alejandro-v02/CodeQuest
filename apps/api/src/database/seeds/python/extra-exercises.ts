@@ -145,6 +145,43 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
         },
       ],
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 1,
+      payload: {
+        code: 'print(type(3.0).__name__, type("3").__name__, type(3).__name__)',
+        options: [
+          'float str int',
+          'int str float',
+          'float int str',
+          'str float int',
+        ],
+        correctIndex: 0,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Comprueba que `activo` es un valor booleano.',
+      difficulty: 1,
+      payload: {
+        template: 'activo = True\nprint(isinstance(activo, {{0}}))',
+        blanks: ['bool'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee un número decimal e imprime su parte entera (sin redondear) y su valor redondeado a 1 decimal, separados por un espacio.',
+      starterCode: 'x = float(input())\n',
+      solution: 'x = float(input())\nprint(int(x), round(x, 1))\n',
+      difficulty: 2,
+      testCases: [
+        { input: '3.76', expectedOutput: '3 3.8', isHidden: false },
+        { input: '5', expectedOutput: '5 5.0', isHidden: false },
+        { input: '-2.34', expectedOutput: '-2 -2.3', isHidden: true },
+      ],
+    },
   ],
   Condicionales: [
     {
