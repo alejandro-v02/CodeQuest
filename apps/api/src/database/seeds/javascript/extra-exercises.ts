@@ -477,5 +477,45 @@ export const javascriptExtraExercises: Record<string, SeedExercise[]> = {
           'Los nombres de propiedad distinguen mayúsculas: `persona.Edad` no existe (es `undefined`), y `undefined.toFixed(1)` lanza TypeError. La propiedad es `edad`.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'const p = { a: 1, b: 2 };\np.c = 3;\ndelete p.a;\nconsole.log(Object.keys(p).length);',
+        options: ['1', '2', '3', '4'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt:
+        'Comprueba si existe la propiedad `edad` y cuenta las propiedades del objeto.',
+      difficulty: 2,
+      payload: {
+        template:
+          'const usuario = { nombre: "Ana", edad: 20 };\nconsole.log("edad" {{0}} usuario);\nconsole.log({{1}}.keys(usuario).length);',
+        blanks: ['in', 'Object'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'La primera línea es `N`; las `N` siguientes tienen `fruta cantidad`. Acumula las cantidades en un objeto (la misma fruta se suma) e imprime `fruta: total`, en el orden en que apareció cada una.',
+      starterCode: `${LINEAS}const inventario = {};\n`,
+      solution:
+        LINEAS +
+        'const n = Number(lineas[0]);\nconst inventario = {};\nfor (let i = 1; i <= n; i++) {\n  const [fruta, cantidad] = lineas[i].split(" ");\n  inventario[fruta] = (inventario[fruta] ?? 0) + Number(cantidad);\n}\nfor (const [fruta, total] of Object.entries(inventario)) {\n  console.log(`${fruta}: ${total}`);\n}\n',
+      difficulty: 3,
+      testCases: [
+        {
+          input: '3\nuva 2\npera 1\nuva 3',
+          expectedOutput: 'uva: 5\npera: 1',
+          isHidden: false,
+        },
+        { input: '1\nkiwi 4', expectedOutput: 'kiwi: 4', isHidden: false },
+        { input: '2\na 1\nb 1', expectedOutput: 'a: 1\nb: 1', isHidden: true },
+      ],
+    },
   ],
 };
