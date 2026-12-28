@@ -283,6 +283,40 @@ export const javascriptExtraExercises: Record<string, SeedExercise[]> = {
           'Falta incrementar `contador` dentro del bucle (`contador++`); sin eso la condición siempre es verdadera y el bucle es infinito.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total += i * i;\n}\nconsole.log(total);',
+        options: ['10', '30', '16', '20'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Completa el bucle que resta 3 mientras `i` sea mayor que 0.',
+      difficulty: 1,
+      payload: {
+        template: 'let i = 10;\n{{0}} (i > 0) {\n  i -= 3;\n}\nconsole.log(i);',
+        blanks: ['while'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee un entero `n` e imprime sus `n` primeros múltiplos de 3 en una línea, separados por espacio.',
+      starterCode: `${LINEAS}const n = Number(lineas[0]);\n`,
+      solution:
+        LINEAS +
+        'const n = Number(lineas[0]);\nconst multiplos = [];\nfor (let i = 1; i <= n; i++) {\n  multiplos.push(i * 3);\n}\nconsole.log(multiplos.join(" "));\n',
+      difficulty: 2,
+      testCases: [
+        { input: '4', expectedOutput: '3 6 9 12', isHidden: false },
+        { input: '1', expectedOutput: '3', isHidden: false },
+        { input: '6', expectedOutput: '3 6 9 12 15 18', isHidden: true },
+      ],
+    },
   ],
   Funciones: [
     {
