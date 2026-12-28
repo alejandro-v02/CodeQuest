@@ -350,6 +350,44 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
           'Los índices van de 0 a 2. `colores[3]` no existe y lanza un `IndexError`; el último elemento es `colores[2]` o `colores[-1]`.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'letras = ["a", "b", "c", "d", "e"]\nprint(letras[1:4])',
+        options: [
+          "['a', 'b', 'c', 'd']",
+          "['b', 'c', 'd']",
+          "['b', 'c', 'd', 'e']",
+          "['a', 'b', 'c']",
+        ],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Ordena la lista de menor a mayor y muestra el último elemento.',
+      difficulty: 1,
+      payload: {
+        template: 'notas = [5, 3, 9]\nnotas.{{0}}()\nprint(notas[{{1}}])',
+        blanks: ['sort', '-1'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee una línea de enteros separados por espacios e imprime el **segundo mayor** sin contar valores repetidos. Si no existe, imprime `no hay`.',
+      starterCode: 'numeros = [int(x) for x in input().split()]\n',
+      solution:
+        'numeros = [int(x) for x in input().split()]\ndistintos = sorted(set(numeros), reverse=True)\nif len(distintos) > 1:\n    print(distintos[1])\nelse:\n    print("no hay")\n',
+      difficulty: 3,
+      testCases: [
+        { input: '4 9 2', expectedOutput: '4', isHidden: false },
+        { input: '5 5', expectedOutput: 'no hay', isHidden: false },
+        { input: '1 9 9 3', expectedOutput: '3', isHidden: true },
+      ],
+    },
   ],
   Diccionarios: [
     {
