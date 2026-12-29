@@ -459,6 +459,46 @@ export const javascriptExtraExercises: Record<string, SeedExercise[]> = {
         { input: '10\n10\n10', expectedOutput: '10.00', isHidden: true },
       ],
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'function saludar(nombre = "mundo") {\n  return "Hola " + nombre;\n}\nconsole.log(saludar());\nconsole.log(saludar("Ana"));',
+        options: [
+          'Hola mundo y Hola Ana',
+          'Hola undefined y Hola Ana',
+          'Hola Ana y Hola Ana',
+          'Un error: falta un argumento',
+        ],
+        correctIndex: 0,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Completa la función flecha que triplica un número.',
+      difficulty: 1,
+      payload: {
+        template:
+          'const triple = ({{0}}) {{1}} n * 3;\nconsole.log(triple(4));',
+        blanks: ['n', '=>'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Define `esPrimo(n)`. Lee un entero e imprime `primo` o `no primo` (el 1 no es primo).',
+      starterCode: `${LINEAS}function esPrimo(n) {\n  // TODO\n}\n\nconsole.log(esPrimo(Number(lineas[0])) ? "primo" : "no primo");\n`,
+      solution:
+        LINEAS +
+        'function esPrimo(n) {\n  if (n < 2) {\n    return false;\n  }\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) {\n      return false;\n    }\n  }\n  return true;\n}\n\nconsole.log(esPrimo(Number(lineas[0])) ? "primo" : "no primo");\n',
+      difficulty: 3,
+      testCases: [
+        { input: '7', expectedOutput: 'primo', isHidden: false },
+        { input: '9', expectedOutput: 'no primo', isHidden: false },
+        { input: '1', expectedOutput: 'no primo', isHidden: true },
+      ],
+    },
   ],
   Arrays: [
     {
