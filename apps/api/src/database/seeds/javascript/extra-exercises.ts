@@ -254,6 +254,41 @@ export const javascriptExtraExercises: Record<string, SeedExercise[]> = {
           'Un solo `=` asigna 18 a `edad` (y el resultado, 18, es "truthy"). Para comparar hay que usar `===`.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'const n = 0;\nif (n) {\n  console.log("verdadero");\n} else {\n  console.log("falso");\n}',
+        options: ['verdadero', 'falso', 'Error', 'undefined'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Completa el operador ternario.',
+      difficulty: 2,
+      payload: {
+        template:
+          'const edad = 20;\nconsole.log(edad >= 18 {{0}} "adulto" {{1}} "menor");',
+        blanks: ['?', ':'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee un año e imprime `bisiesto` si lo es (divisible entre 4 y no entre 100, o divisible entre 400); si no, imprime `no bisiesto`.',
+      starterCode: `${LINEAS}const anio = Number(lineas[0]);\n`,
+      solution:
+        LINEAS +
+        'const anio = Number(lineas[0]);\nif ((anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0) {\n  console.log("bisiesto");\n} else {\n  console.log("no bisiesto");\n}\n',
+      difficulty: 3,
+      testCases: [
+        { input: '2024', expectedOutput: 'bisiesto', isHidden: false },
+        { input: '1900', expectedOutput: 'no bisiesto', isHidden: false },
+        { input: '2000', expectedOutput: 'bisiesto', isHidden: true },
+      ],
+    },
   ],
   Bucles: [
     {
