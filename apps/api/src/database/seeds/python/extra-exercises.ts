@@ -429,6 +429,46 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
         { input: '10\n10\n10', expectedOutput: '10.0', isHidden: true },
       ],
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'def saludar(nombre, saludo="Hola"):\n    return saludo + ", " + nombre\n\nprint(saludar("Ana"))\nprint(saludar("Luis", "Hey"))',
+        options: [
+          'Hola, Ana y Hey, Luis',
+          'Hola, Ana y Hola, Luis',
+          'Hey, Ana y Hey, Luis',
+          'Un error: falta un argumento',
+        ],
+        correctIndex: 0,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Haz que la función devuelva el doble y úsala.',
+      difficulty: 1,
+      payload: {
+        template:
+          'def doble(n):\n    {{0}} n * 2\n\nresultado = {{1}}(4)\nprint(resultado)',
+        blanks: ['return', 'doble'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Define `es_primo(n)`. Lee un entero e imprime `primo` o `no primo` (el 1 no es primo).',
+      starterCode:
+        'def es_primo(n):\n    # TODO\n    pass\n\nn = int(input())\nprint("primo" if es_primo(n) else "no primo")\n',
+      solution:
+        'def es_primo(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nn = int(input())\nprint("primo" if es_primo(n) else "no primo")\n',
+      difficulty: 3,
+      testCases: [
+        { input: '7', expectedOutput: 'primo', isHidden: false },
+        { input: '9', expectedOutput: 'no primo', isHidden: false },
+        { input: '1', expectedOutput: 'no primo', isHidden: true },
+      ],
+    },
   ],
   Listas: [
     {
