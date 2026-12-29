@@ -330,6 +330,48 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
           'Falta incrementar `contador` dentro del bucle (`contador += 1`); sin eso la condición siempre es verdadera y el bucle es infinito.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué números imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'for i in range(2, 10, 3):\n    print(i, end=" ")',
+        options: ['2 5 8', '2 5 8 10', '3 6 9', '2 3 4'],
+        correctIndex: 0,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Suma los números del 1 al 4 usando `range`.',
+      difficulty: 1,
+      payload: {
+        template:
+          'total = 0\nfor n in {{0}}(1, 5):\n    total += n\nprint(total)',
+        blanks: ['range'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee un entero `n` e imprime la cuenta regresiva de `n` a 1, una por línea, y al final `Despegue!`.',
+      starterCode: 'n = int(input())\n',
+      solution:
+        'n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint("Despegue!")\n',
+      difficulty: 2,
+      testCases: [
+        {
+          input: '3',
+          expectedOutput: '3\n2\n1\nDespegue!',
+          isHidden: false,
+        },
+        { input: '1', expectedOutput: '1\nDespegue!', isHidden: false },
+        {
+          input: '5',
+          expectedOutput: '5\n4\n3\n2\n1\nDespegue!',
+          isHidden: true,
+        },
+      ],
+    },
   ],
   Funciones: [
     {
