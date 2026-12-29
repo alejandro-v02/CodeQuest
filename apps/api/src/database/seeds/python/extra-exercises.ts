@@ -235,6 +235,40 @@ export const pythonExtraExercises: Record<string, SeedExercise[]> = {
           'Para comparar se usa `==` (o `>=` en este caso); un solo `=` es una asignación y provoca un SyntaxError dentro de un `if`.',
       },
     },
+    {
+      type: 'quiz',
+      prompt: '¿Qué imprime este código?',
+      difficulty: 2,
+      payload: {
+        code: 'x = 15\nif x > 10 and x % 2 == 0:\n    print("A")\nelif x > 10:\n    print("B")\nelse:\n    print("C")',
+        options: ['A', 'B', 'C', 'No imprime nada'],
+        correctIndex: 1,
+      },
+    },
+    {
+      type: 'fill',
+      prompt: 'Completa la expresión condicional de una sola línea.',
+      difficulty: 2,
+      payload: {
+        template:
+          'edad = 20\nmensaje = "adulto" {{0}} edad >= 18 {{1}} "menor"\nprint(mensaje)',
+        blanks: ['if', 'else'],
+      },
+    },
+    {
+      type: 'code',
+      prompt:
+        'Lee un año e imprime `bisiesto` si lo es (divisible entre 4 y no entre 100, o divisible entre 400); si no, imprime `no bisiesto`.',
+      starterCode: 'anio = int(input())\n',
+      solution:
+        'anio = int(input())\nif (anio % 4 == 0 and anio % 100 != 0) or anio % 400 == 0:\n    print("bisiesto")\nelse:\n    print("no bisiesto")\n',
+      difficulty: 3,
+      testCases: [
+        { input: '2024', expectedOutput: 'bisiesto', isHidden: false },
+        { input: '1900', expectedOutput: 'no bisiesto', isHidden: false },
+        { input: '2000', expectedOutput: 'bisiesto', isHidden: true },
+      ],
+    },
   ],
   Bucles: [
     {
